@@ -15,6 +15,7 @@ const formulario = ref<HTMLFormElement>()
 const opcoes = [
   'Marcar uma maquiagem',
   'Sobrancelha',
+  'Cabelo',
   'Ensaio ou editorial',
   'Parceria',
   'Outro assunto',

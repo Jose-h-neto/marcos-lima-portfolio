@@ -2,6 +2,7 @@
 export const site = {
   nome: 'Marcos Lima',
   profissao: 'Maquiador',
+  profissaoCompleta: 'Maquiador e designer de sobrancelha',
   // Confirmado pelo Joseph. TODO: testar o link em um celular antes de publicar.
   whatsapp: {
     rotulo: '35 9992-9950',

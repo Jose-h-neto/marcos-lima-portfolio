@@ -1,4 +1,5 @@
 import { foto, type Foto, type NomeEnsaio } from './ensaios'
+import type { NomeServico } from './servicos'
 
 // `foco` é o ponto da foto que não pode ser cortado (object-position).
 export const hero = {
@@ -39,37 +40,13 @@ export const retrato = {
   alt: 'Marcos Lima com delineado gráfico e batom preto, em fundo roxo',
 }
 
-// A lista de serviços ainda precisa ser confirmada pelo Marcos.
-export const servicos = [
-  {
-    id: 1,
-    nome: 'Noivas',
-    foto: foto('noiva-lirios', 5),
-    foco: '50% 20%',
-    frase: 'Maquiagem de casamento para a cerimônia, para a festa e para as fotos.',
-  },
-  {
-    id: 2,
-    nome: 'Social',
-    foto: foto('ondas-fundo-marrom', 2),
-    foco: '50% 30%',
-    frase: 'Para formatura, festa ou qualquer data em que você queira se arrumar.',
-  },
-  {
-    id: 3,
-    nome: 'Artísticas',
-    foto: foto('delineado-artistico-amarelo', 1),
-    foco: '50% 50%',
-    frase: 'Cor, brilho e desenho para ensaios e ideias fora do comum.',
-  },
-  {
-    id: 4,
-    nome: 'Sobrancelha',
-    foto: foto('coque-olho-esfumado', 2),
-    foco: '50% 20%',
-    frase: 'Desenho de sobrancelha feito a partir do formato do seu rosto.',
-  },
-]
+export const fotosDosServicos: Record<NomeServico, { foto: Foto; foco: string }> = {
+  Noivas: { foto: foto('noiva-lirios', 5), foco: '50% 20%' },
+  Social: { foto: foto('ondas-fundo-marrom', 2), foco: '50% 30%' },
+  Artísticas: { foto: foto('delineado-artistico-amarelo', 1), foco: '50% 50%' },
+  Sobrancelha: { foto: foto('coque-olho-esfumado', 2), foco: '50% 20%' },
+  Cabelo: { foto: foto('ondas-camiseta-branca', 2), foco: '50% 10%' },
+}
 
 export interface Depoimento {
   id: number

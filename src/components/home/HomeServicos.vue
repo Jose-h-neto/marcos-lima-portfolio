@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import MeiaLua from '@/components/base/MeiaLua.vue'
 import { vRevelar } from '@/composables/revelar'
-import { servicos } from '@/content/home'
+import { fotosDosServicos } from '@/content/home'
+import { servicos } from '@/content/servicos'
 </script>
 
 <template>
@@ -14,24 +15,22 @@ import { servicos } from '@/content/home'
         <span class="trilho bg-linha" aria-hidden="true" />
         <span class="trilho progresso bg-acento" aria-hidden="true" />
         <ol class="grid gap-esp-5">
-          <li v-for="servico in servicos" :key="servico.id" v-revelar>
+          <li v-for="(servico, i) in servicos" :key="servico.nome" v-revelar>
             <div class="servico">
               <span class="foto overflow-hidden">
                 <img
-                  :src="servico.foto.src"
-                  :srcset="servico.foto.srcset"
+                  :src="fotosDosServicos[servico.nome].foto.src"
+                  :srcset="fotosDosServicos[servico.nome].foto.srcset"
                   sizes="(max-width: 760px) 104px, 240px"
-                  :alt="servico.foto.alt"
-                  :style="{ objectPosition: servico.foco }"
+                  :alt="fotosDosServicos[servico.nome].foto.alt"
+                  :style="{ objectPosition: fotosDosServicos[servico.nome].foco }"
                   loading="lazy"
                   class="aspect-square w-full object-cover"
                 />
               </span>
               <span class="no" aria-hidden="true" />
               <div class="texto grid gap-esp-1 md:gap-esp-2">
-                <span class="rotulo text-texto-fraco">{{
-                  String(servico.id).padStart(2, '0')
-                }}</span>
+                <span class="rotulo text-texto-fraco">{{ String(i + 1).padStart(2, '0') }}</span>
                 <h3 class="nome">{{ servico.nome }}</h3>
                 <p>{{ servico.frase }}</p>
               </div>

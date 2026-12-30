@@ -2,12 +2,13 @@ import { useHead } from '@unhead/vue'
 import { useRoute } from 'vue-router'
 import { naoEncontrada, paginas } from '@/content/paginas'
 import { enderecoDe, publicacao } from '@/content/publicacao'
+import { servicos } from '@/content/servicos'
 import { site } from '@/content/site'
 
 const NOME_COMPLETO = `${site.nome} Beauty`
 const PREVIA = enderecoDe('previa.jpg')
 
-// Só entra o que já foi confirmado. Serviços e depoimentos esperam a confirmação.
+// Só entra o que já foi confirmado.
 const dadosEstruturados = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
@@ -24,10 +25,14 @@ const dadosEstruturados = JSON.stringify({
       '@id': enderecoDe('#marcos'),
       name: site.nome,
       alternateName: NOME_COMPLETO,
-      jobTitle: site.profissao,
+      jobTitle: site.profissaoCompleta,
       url: enderecoDe(''),
       telephone: site.whatsapp.telefone,
       sameAs: [site.instagram.url],
+      makesOffer: servicos.map(({ completo, frase }) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: completo, description: frase },
+      })),
       workLocation: {
         '@type': 'Place',
         name: site.salao,

@@ -12,7 +12,7 @@ export const paginas: Pagina[] = [
     nome: 'Início',
     titulo: 'Marcos Lima · Maquiador em Belo Horizonte',
     descricao:
-      'Portfólio de Marcos Lima, maquiador em Belo Horizonte. Veja os trabalhos e marque um horário pelo WhatsApp.',
+      'Marcos Lima, maquiador em Belo Horizonte. Maquiagem para noivas, social e artística, sobrancelha e cabelo. Marque um horário pelo WhatsApp.',
   },
   {
     rota: '/portfolio',

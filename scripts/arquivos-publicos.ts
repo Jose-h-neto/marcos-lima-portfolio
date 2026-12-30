@@ -2,6 +2,7 @@
 import { rm, writeFile } from 'node:fs/promises'
 import { paginas } from '../src/content/paginas'
 import { enderecoDe, publicacao } from '../src/content/publicacao'
+import { servicos } from '../src/content/servicos'
 import { site } from '../src/content/site'
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -17,12 +18,16 @@ Allow: /
 Sitemap: ${enderecoDe('sitemap.xml')}
 `
 
-// Só informação confirmada. Os serviços entram aqui quando o Marcos confirmar.
+// Só informação confirmada.
 const llms = `# ${site.nome}
 
-> ${site.profissao} em ${site.cidade}. Portfólio e contato.
+> ${site.profissaoCompleta} em ${site.cidade}. Portfólio, serviços e contato.
 
 Atendimento no ${site.salao}, em ${site.cidade}. Agendamento pelo WhatsApp: ${site.whatsapp.rotulo} (${site.whatsapp.url}). Instagram: ${site.instagram.rotulo} (${site.instagram.url}).
+
+## Serviços
+
+${servicos.map((s) => `- ${s.completo}: ${s.frase}`).join('\n')}
 
 ## Páginas
 
