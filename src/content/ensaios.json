@@ -1,0 +1,270 @@
+{
+  "batom-escuro-fundo-dourado": [
+    {
+      "nome": "batom-escuro-fundo-dourado-01",
+      "largura": 1440,
+      "altura": 1440
+    }
+  ],
+  "blush-rosa-fundo-azul": [
+    {
+      "nome": "blush-rosa-fundo-azul-01",
+      "largura": 1440,
+      "altura": 1440
+    },
+    {
+      "nome": "blush-rosa-fundo-azul-02",
+      "largura": 1440,
+      "altura": 1440
+    },
+    {
+      "nome": "blush-rosa-fundo-azul-03",
+      "largura": 1440,
+      "altura": 1440
+    }
+  ],
+  "casaco-pelucia": [
+    {
+      "nome": "casaco-pelucia-01",
+      "largura": 2000,
+      "altura": 2665
+    },
+    {
+      "nome": "casaco-pelucia-02",
+      "largura": 2000,
+      "altura": 2664
+    }
+  ],
+  "coque-olho-esfumado": [
+    {
+      "nome": "coque-olho-esfumado-01",
+      "largura": 2000,
+      "altura": 2278
+    },
+    {
+      "nome": "coque-olho-esfumado-02",
+      "largura": 2000,
+      "altura": 2279
+    },
+    {
+      "nome": "coque-olho-esfumado-03",
+      "largura": 2000,
+      "altura": 2279
+    }
+  ],
+  "delineado-artistico-amarelo": [
+    {
+      "nome": "delineado-artistico-amarelo-01",
+      "largura": 1440,
+      "altura": 1374
+    }
+  ],
+  "delineado-branco-lilas": [
+    {
+      "nome": "delineado-branco-lilas-01",
+      "largura": 1440,
+      "altura": 1466
+    }
+  ],
+  "delineado-fundo-vermelho": [
+    {
+      "nome": "delineado-fundo-vermelho-01",
+      "largura": 1440,
+      "altura": 1727
+    }
+  ],
+  "delineado-grafico-batom-preto": [
+    {
+      "nome": "delineado-grafico-batom-preto-01",
+      "largura": 1440,
+      "altura": 1660
+    }
+  ],
+  "delineado-jardim": [
+    {
+      "nome": "delineado-jardim-01",
+      "largura": 2000,
+      "altura": 2664
+    },
+    {
+      "nome": "delineado-jardim-02",
+      "largura": 2000,
+      "altura": 2664
+    }
+  ],
+  "editorial-cobra": [
+    {
+      "nome": "editorial-cobra-01",
+      "largura": 2000,
+      "altura": 1338
+    },
+    {
+      "nome": "editorial-cobra-02",
+      "largura": 2000,
+      "altura": 1338
+    },
+    {
+      "nome": "editorial-cobra-03",
+      "largura": 2000,
+      "altura": 1338
+    },
+    {
+      "nome": "editorial-cobra-04",
+      "largura": 2000,
+      "altura": 1338
+    },
+    {
+      "nome": "editorial-cobra-05",
+      "largura": 2000,
+      "altura": 1338
+    }
+  ],
+  "noiva-lirios": [
+    {
+      "nome": "noiva-lirios-01",
+      "largura": 1440,
+      "altura": 1800
+    },
+    {
+      "nome": "noiva-lirios-02",
+      "largura": 1440,
+      "altura": 1800
+    },
+    {
+      "nome": "noiva-lirios-03",
+      "largura": 1440,
+      "altura": 1800
+    },
+    {
+      "nome": "noiva-lirios-04",
+      "largura": 1440,
+      "altura": 1800
+    },
+    {
+      "nome": "noiva-lirios-05",
+      "largura": 1440,
+      "altura": 1800
+    },
+    {
+      "nome": "noiva-lirios-06",
+      "largura": 1440,
+      "altura": 1799
+    },
+    {
+      "nome": "noiva-lirios-07",
+      "largura": 1440,
+      "altura": 1800
+    }
+  ],
+  "ondas-camiseta-branca": [
+    {
+      "nome": "ondas-camiseta-branca-01",
+      "largura": 2000,
+      "altura": 2664
+    },
+    {
+      "nome": "ondas-camiseta-branca-02",
+      "largura": 2000,
+      "altura": 2665
+    },
+    {
+      "nome": "ondas-camiseta-branca-03",
+      "largura": 2000,
+      "altura": 2664
+    }
+  ],
+  "ondas-fundo-marrom": [
+    {
+      "nome": "ondas-fundo-marrom-01",
+      "largura": 1440,
+      "altura": 1440
+    },
+    {
+      "nome": "ondas-fundo-marrom-02",
+      "largura": 1440,
+      "altura": 1440
+    }
+  ],
+  "ondas-vestido-preto": [
+    {
+      "nome": "ondas-vestido-preto-01",
+      "largura": 2000,
+      "altura": 2487
+    },
+    {
+      "nome": "ondas-vestido-preto-02",
+      "largura": 2000,
+      "altura": 2487
+    },
+    {
+      "nome": "ondas-vestido-preto-03",
+      "largura": 2000,
+      "altura": 2487
+    }
+  ],
+  "pele-iluminada-fundo-lavanda": [
+    {
+      "nome": "pele-iluminada-fundo-lavanda-01",
+      "largura": 1440,
+      "altura": 1603
+    }
+  ],
+  "retrato-marcos": [
+    {
+      "nome": "retrato-marcos-01",
+      "largura": 1080,
+      "altura": 1080
+    }
+  ],
+  "sombra-cobre-batom-vinho": [
+    {
+      "nome": "sombra-cobre-batom-vinho-01",
+      "largura": 1080,
+      "altura": 1080
+    },
+    {
+      "nome": "sombra-cobre-batom-vinho-02",
+      "largura": 1080,
+      "altura": 1080
+    },
+    {
+      "nome": "sombra-cobre-batom-vinho-03",
+      "largura": 1080,
+      "altura": 1080
+    }
+  ],
+  "sombra-verde-dupla": [
+    {
+      "nome": "sombra-verde-dupla-01",
+      "largura": 1440,
+      "altura": 1796
+    },
+    {
+      "nome": "sombra-verde-dupla-02",
+      "largura": 1440,
+      "altura": 1796
+    },
+    {
+      "nome": "sombra-verde-dupla-03",
+      "largura": 1440,
+      "altura": 1796
+    },
+    {
+      "nome": "sombra-verde-dupla-04",
+      "largura": 1440,
+      "altura": 1796
+    }
+  ],
+  "vestido-paete": [
+    {
+      "nome": "vestido-paete-01",
+      "largura": 2000,
+      "altura": 2664
+    },
+    {
+      "nome": "vestido-paete-02",
+      "largura": 2000,
+      "altura": 2665
+    }
+  ]
+}

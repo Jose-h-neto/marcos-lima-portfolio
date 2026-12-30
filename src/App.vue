@@ -1,11 +1,19 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { RouterView } from 'vue-router'
+import ContatoFixo from '@/components/layout/ContatoFixo.vue'
+import CursorSite from '@/components/layout/CursorSite.vue'
+import IntroSite from '@/components/layout/IntroSite.vue'
+import SiteFooter from '@/components/layout/SiteFooter.vue'
+import SiteHeader from '@/components/layout/SiteHeader.vue'
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <IntroSite />
+  <SiteHeader />
+  <main class="isolate pt-18 md:pt-22">
+    <RouterView />
+  </main>
+  <SiteFooter />
+  <ContatoFixo />
+  <CursorSite />
 </template>
-
-<style scoped></style>

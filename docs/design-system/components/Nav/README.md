@@ -1,0 +1,1 @@
+Logo sem Beauty (asset `logo-sem-beauty.svg`, versão escura troca sozinha) à esquerda, links à direita, fio Linha embaixo. Alvos de 44px. Item ativo ou em hover: sublinhado de 2px em Batom, o único uso do Batom fora da logo. Abaixo de 760px os links viram um botão Menu (`details`). Respiro mínimo da logo: largura do M. Tamanho mínimo da logo sem Beauty: 110px.

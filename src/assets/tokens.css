@@ -1,0 +1,119 @@
+/*
+ * Tokens do design system (fonte: docs/design-system/tokens.json).
+ * Os componentes usam só os semânticos. A paleta não é exposta de propósito.
+ */
+:root,
+[data-theme='claro'] {
+  color-scheme: light;
+  --fundo: #fbf8f4;
+  --fundo-alt: #f0e9e2;
+  --texto: #15100d;
+  --texto-suave: #2b1d16;
+  --texto-fraco: #6b5b50;
+  --linha: #d9c9b8;
+  --acento: #6d341a;
+  --acento-texto: #f0e9e2;
+  --acento-hover: #2b1d16;
+  --destaque: #bb3239; /* Batom: só no item ativo/hover do menu */
+  --erro: #9b2226;
+  --foco: #a9816b;
+  --degrade: color-mix(
+    in oklab,
+    var(--linha) 85%,
+    var(--fundo)
+  ); /* ponta quente dos semicírculos (MeiaLua) */
+  --grao: url('./grao-claro.png');
+  --cortina: #15100d; /* tela escura da intro */
+  /* Só nos ícones de contato. Verde escurecido para ter contraste sobre Papel e Osso. */
+  --whatsapp: #0f8043;
+  --instagram: #c13584;
+}
+
+[data-theme='escuro'] {
+  color-scheme: dark;
+  --fundo: #15100d;
+  --fundo-alt: #2b1d16;
+  --texto: #f0e9e2;
+  --texto-suave: #d9c9b8;
+  --texto-fraco: #b8a99b;
+  --linha: #6d5a50;
+  --acento: #f0e9e2;
+  --acento-texto: #15100d;
+  --acento-hover: #d9c9b8;
+  --destaque: #e05a60;
+  --erro: #f08a8e;
+  --degrade: color-mix(in oklab, var(--linha) 55%, var(--fundo));
+  --grao: url('./grao-escuro.png');
+  --cortina: #2b1d16;
+  --whatsapp: #b5dfc3;
+  --instagram: #f0bfd3;
+}
+
+/* Cores que mudam com o tema: a utility aponta para a variável semântica. */
+@theme inline {
+  --color-*: initial;
+  --color-fundo: var(--fundo);
+  --color-fundo-alt: var(--fundo-alt);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-texto-fraco: var(--texto-fraco);
+  --color-linha: var(--linha);
+  --color-acento: var(--acento);
+  --color-acento-texto: var(--acento-texto);
+  --color-acento-hover: var(--acento-hover);
+  --color-destaque: var(--destaque);
+  --color-erro: var(--erro);
+  --color-foco: var(--foco);
+  --color-whatsapp: var(--whatsapp);
+  --color-instagram: var(--instagram);
+
+  /* Blocos decorativos da capa do design system. Nunca em texto, botão ou fundo de seção. */
+  --color-bloco-areia: #d9c9b8;
+  --color-bloco-argila: #b9805f;
+}
+
+@theme {
+  /* Tudo reto e sem sombra: apaga os padrões do Tailwind. */
+  --radius-*: initial;
+  --shadow-*: initial;
+  --font-*: initial;
+  --text-*: initial;
+  --breakpoint-*: initial;
+
+  --breakpoint-md: 761px; /* o menu do design system vira botão até 760px */
+  --breakpoint-lg: 1024px;
+
+  --font-display: 'Tenor Sans', 'Josefin Sans', Futura, sans-serif;
+  --font-sans: 'Josefin Sans', Futura, 'Century Gothic', sans-serif;
+
+  --text-display: clamp(2.75rem, 7vw, 5rem);
+  --text-display--line-height: 1.05;
+  --text-h1: clamp(2.25rem, 5vw, 3.5rem);
+  --text-h1--line-height: 1.1;
+  --text-h2: clamp(1.75rem, 3.2vw, 2.25rem);
+  --text-h2--line-height: 1.15;
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.2;
+  --text-corpo: 1.125rem;
+  --text-corpo--line-height: 1.6;
+  --text-pequeno: 0.9375rem;
+  --text-pequeno--line-height: 1.5;
+  --text-botao: 0.8125rem;
+  --text-botao--line-height: 1.6;
+  --text-rotulo: 0.75rem;
+  --text-rotulo--line-height: 1.4;
+
+  --spacing-esp-1: 4px;
+  --spacing-esp-2: 8px;
+  --spacing-esp-3: 16px;
+  --spacing-esp-4: 24px;
+  --spacing-esp-5: 32px;
+  --spacing-esp-6: 48px;
+  --spacing-esp-7: 64px;
+  --spacing-esp-8: 96px;
+  --spacing-esp-9: 128px;
+
+  /* Duas curvas no site: cena para o que se move ou muda na tela, entrada para o que chega. */
+  --ease-cena: cubic-bezier(0.7, 0, 0.15, 1);
+  --ease-entrada: cubic-bezier(0.22, 1, 0.36, 1);
+}

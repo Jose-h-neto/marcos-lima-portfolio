@@ -1,0 +1,1 @@
+Serviço ou item: fio Linha no topo, rótulo numerado em texto fraco, título Tenor em caixa alta e uma linha de texto. Como link inteiro (`a.card`), o fio escurece no hover. Sem sombra, sem borda lateral. Padding `esp-4`.

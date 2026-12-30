@@ -1,0 +1,1 @@
+Contorno por padrão; sólido (`acento`) para a ação principal, no máximo uma por tela. Altura mínima 48px. Estados: hover inverte as cores, `aria-disabled` a 40% sem hover, foco com anel Foco de 2px. No escuro o sólido é Osso sobre Tinta. Nunca preenchido em Batom.

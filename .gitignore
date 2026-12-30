@@ -37,3 +37,6 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Prints de sites de terceiros (nao publicar)
+docs/referencias/

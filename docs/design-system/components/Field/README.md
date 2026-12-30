@@ -1,0 +1,1 @@
+Só linha embaixo, rótulo em caixa alta acima, sempre com `label`. Altura mínima 48px. Foco: a linha engrossa em `acento`, sem caixa. Erro: linha e mensagem em `erro`, sempre com texto (nunca só cor), ligado por `aria-describedby`. Ajuda e placeholder em `texto-fraco` (6:1). Desativado a 40%.

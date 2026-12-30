@@ -1,0 +1,129 @@
+/*
+ * Como os botões respondem. Cada ícone tem um gesto só, ligado ao que o botão faz.
+ * O BaseIcon põe a classe `icone-<nome>`; aqui fica o movimento, igual no site inteiro.
+ * O carrossel do hero (`.lateral`) tem o próprio gesto: a seta cresce.
+ */
+@layer components {
+  /* Botão cheio: a cor entra pela esquerda e sai pela direita, como o fio do menu. */
+  .cheio {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .cheio::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--acento-hover);
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+
+  .cheio:focus-visible::before {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Link de texto: o traço cresce embaixo. */
+  .traco {
+    padding-bottom: 6px;
+    margin-bottom: -6px;
+    background: linear-gradient(currentColor, currentColor) right bottom / 0 1px no-repeat;
+  }
+
+  a:focus-visible .traco {
+    background-position: left bottom;
+    background-size: 100% 1px;
+  }
+
+  @media (hover: hover) {
+    .cheio:hover::before {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    a:hover .traco {
+      background-position: left bottom;
+      background-size: 100% 1px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cheio::before {
+      transition: transform 0.5s var(--ease-cena);
+    }
+
+    .traco {
+      transition: background-size 0.4s var(--ease-cena);
+    }
+
+    /* Toque e clique: o botão cede um pouco. No celular, é a única resposta. */
+    .aperta {
+      transition:
+        scale 0.3s var(--ease-entrada),
+        color 0.3s;
+    }
+
+    .aperta:active {
+      scale: 0.96;
+    }
+
+    .icone {
+      transition:
+        rotate 0.5s var(--ease-entrada),
+        scale 0.4s var(--ease-entrada);
+    }
+
+    /* Play/pausa e lua/sol: o ícone novo chega girando de leve. */
+    :is(.icone-tocar, .icone-pausar, .icone-ampliar, .icone-reduzir, .icone-lua, .icone-sol) svg {
+      animation: trocar-icone 0.45s var(--ease-entrada);
+    }
+
+    @media (hover: hover) {
+      /* Fechar: o X dá um quarto de volta. Só no mouse: o botão já nasce com foco no modal. */
+      button:hover .icone-fechar {
+        rotate: 90deg;
+      }
+
+      /* Ir: a seta pulsa para o lado enquanto o mouse está no botão, sem sumir. */
+      :is(a, button):not(.lateral):hover .icone-seta svg {
+        animation: pulsar 0.9s ease-in-out infinite;
+      }
+
+      button:hover .icone-lua {
+        rotate: -20deg;
+      }
+
+      button:hover .icone-sol {
+        rotate: 45deg;
+      }
+
+      :is(a, button):hover
+        :is(
+          .icone-whatsapp,
+          .icone-instagram,
+          .icone-tocar,
+          .icone-pausar,
+          .icone-ampliar,
+          .icone-reduzir,
+          .icone-email
+        ) {
+        scale: 1.18;
+      }
+    }
+  }
+}
+
+@keyframes pulsar {
+  50% {
+    transform: translateX(6px);
+  }
+}
+
+@keyframes trocar-icone {
+  from {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.6);
+  }
+}

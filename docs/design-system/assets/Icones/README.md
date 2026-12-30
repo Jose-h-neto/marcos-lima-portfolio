@@ -1,0 +1,1 @@
+Phosphor Icons (MIT), peso Light, 16 ícones do site. Estes arquivos têm traço fixo em Tinta (#15100D), porque imagens não herdam cor. Para usar com a cor do tema, use o SVG inline com `fill="currentColor"` (veja o componente Icones). Fonte: @phosphor-icons/core 2.1.1.

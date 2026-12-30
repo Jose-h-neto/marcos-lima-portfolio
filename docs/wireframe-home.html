@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wireframe – Marcos Lima (home)</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font:14px/1.4 system-ui,sans-serif;background:#e9e6e1;color:#333;padding:24px}
+.note{max-width:1100px;margin:0 auto 16px;font-size:12px;color:#777}
+.page{max-width:1100px;margin:0 auto;background:#fff;border:1px solid #bbb}
+section{border-bottom:1px dashed #aaa;padding:48px 40px;position:relative}
+section>.tag{position:absolute;top:8px;right:12px;font-size:11px;color:#888;font-style:italic;max-width:260px;text-align:right}
+.ph{background:repeating-linear-gradient(45deg,#ddd,#ddd 8px,#e6e6e6 8px,#e6e6e6 16px);display:flex;align-items:center;justify-content:center;color:#777;font-size:12px;text-align:center}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 40px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.logo{border:1px solid #888;padding:8px 18px;font-size:12px}
+h2{font-weight:400;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin-bottom:28px;font-size:18px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;min-height:520px}
+.hero .ph{height:480px}
+.line{height:1px;background:#333;width:120px;margin:20px 0}
+.btn{display:inline-block;border:1px solid #333;padding:10px 22px;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-bottom:48px}
+.alt.r .ph{order:2}
+.alt .ph{height:340px}
+.strips{display:flex;gap:10px;height:380px}
+.strips .ph{flex:1}.strips .ph:nth-child(2){flex:3}
+.mas{columns:3;column-gap:12px}
+.mas .ph{margin-bottom:12px;break-inside:avoid}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cards .ph{height:200px;margin-bottom:10px}
+.cards p{font-size:12px;text-align:center;letter-spacing:.1em;text-transform:uppercase}
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.insta .ph{height:120px}
+.foot{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;background:#f3f1ee;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:760px){.hero,.alt{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.mas{columns:2}.insta{grid-template-columns:repeat(3,1fr)}.strips{height:240px}}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;font-size:12px}.map div{border:1px solid #888;padding:10px}.map b{display:block;margin-bottom:6px;letter-spacing:.1em;text-transform:uppercase}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid3 .ph{height:260px;margin-bottom:8px}.grid3 p{font-size:12px;text-align:center}
+.stack .ph{height:200px;margin:0 auto 12px;width:60%}.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+h3{font-weight:400;letter-spacing:.2em;text-transform:uppercase;font-size:13px;margin:0 0 14px;color:#555}
+.sep{max-width:1100px;margin:36px auto 12px;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
+.side{position:absolute;right:-14px;top:45%;display:flex;flex-direction:column;gap:10px}
+.side i{display:flex;width:34px;height:34px;border:1px solid #333;border-radius:50%;background:#fff;align-items:center;justify-content:center;font:10px system-ui;font-style:normal}
+.phone{width:300px;height:560px;border:1px solid #888;background:#fff;position:relative;overflow:hidden;margin:0 auto}
+.bar{position:absolute;bottom:0;left:0;right:0;height:46px;border-top:1px solid #333;background:#fff;display:flex;font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.bar span{flex:1;display:flex;align-items:center;justify-content:center}.bar span+span{border-left:1px solid #333}
+</style></head><body>
+<p class="note">Wireframe de baixa fidelidade · intro + home · desktop. Estrutura, não visual: tipografia, cores e fotos entram do design system depois. Referências anotadas em cada bloco.</p>
+
+<div class="page" style="margin-bottom:24px">
+<section><span class="tag">Intro, só na primeira visita, ~3 s (quadros 1 a 12 da captura da Evagher). Depois entra a home normal, sem título em contorno.</span>
+<h2 style="text-align:left">Intro</h2>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font-size:11px;text-align:center">
+<div><div style="height:150px;background:#fff;border:1px solid #bbb;position:relative"><div class="logo" style="position:absolute;top:60px;left:25%;width:50%">LOGO</div><div style="position:absolute;left:50%;top:0;width:1px;height:20px;background:#333"></div></div>1 · 0,9 s<br>logo + linha começa a descer</div>
+<div><div style="height:150px;background:#fff;border:1px solid #bbb;position:relative"><div class="logo" style="position:absolute;top:60px;left:25%;width:50%">LOGO</div><div style="position:absolute;left:50%;top:0;width:1px;height:75px;background:#333"></div></div>3 · 1,2 s<br>linha cruza a logo</div>
+<div><div style="height:150px;background:#fff;border:1px solid #bbb;position:relative"><div class="logo" style="position:absolute;top:60px;left:25%;width:50%">LOGO</div><div style="position:absolute;left:50%;top:0;width:1px;height:150px;background:#333"></div></div>8 · 2,1 s<br>linha vai até a borda</div>
+<div><div style="height:150px;background:#fff;border:1px solid #bbb;position:relative"><div style="position:absolute;left:38%;width:24%;top:0;bottom:0;background:#111"></div><div class="logo" style="position:absolute;top:60px;left:25%;width:50%;mix-blend-mode:difference;color:#fff">LOGO</div></div>9 · 2,3 s<br>faixa escura atrás da logo</div>
+<div><div style="height:150px;background:#111;border:1px solid #bbb"></div>12 · 2,9 s<br>tela toda escura. Fim da intro</div>
+</div>
+<p style="text-align:center;margin-top:20px;font-size:12px">↓ transição: a tela escura se abre e a home aparece ↓</p></section></div>
+
+<p class="sep">Home</p>
+<div class="page"><div class="nav"><div class="logo">LOGO Marcos Lima</div><ul><li>Portfólio</li><li>Serviços</li><li>Sobre</li><li>Contato</li></ul></div>
+<section><span class="tag">Suero: retrato grande e menu quieto. Aqui o trabalho vem primeiro; sem texto sobre o Marcos.</span>
+<div class="ph" style="height:520px">RETRATO GRANDE, largura total (a melhor foto)</div>
+<p style="text-align:center;margin-top:16px;font-size:12px;letter-spacing:.2em;text-transform:uppercase">Marcos Lima · Maquiador · Cidade</p></section>
+<section><span class="tag">Trabalho logo após a abertura. Suero: grade de casos com título e crédito; Vue Bits Masonry se o Marcos preferir</span>
+<h2>Trabalhos</h2><div class="grid3"><div><div class="ph">caso 1</div><p>NOME DO CASO<br>tipo, mês/ano</p></div><div><div class="ph">caso 2</div><p>NOME DO CASO<br>tipo, mês/ano</p></div><div><div class="ph">caso 3</div><p>NOME DO CASO<br>tipo, mês/ano</p></div></div>
+<p style="text-align:center;margin-top:24px"><span class="btn">Ver portfólio completo</span></p></section>
+<section><span class="tag">Suero: quatro cartões que levam a cada serviço</span><h2>Serviços</h2>
+<div class="cards"><div><div class="ph">foto</div><p>Noivas</p></div><div><div class="ph">foto</div><p>Social</p></div><div><div class="ph">foto</div><p>Editorial</p></div><div><div class="ph">foto</div><p>Aulas</p></div></div></section>
+<section><span class="tag">Azadech: imagem e texto. O "sobre" desce e fica curto, com link para a página inteira</span>
+<div class="alt"><div class="ph">RETRATO / BASTIDOR</div><div><h2 style="text-align:left">Sobre</h2><p>Três linhas de apresentação.</p><div class="line"></div><span class="btn">Ler mais</span></div></div></section>
+<section><span class="tag">Suero: depoimentos curtos (opcional, se houver)</span><h2>Depoimentos</h2><p style="text-align:center">“Frase curta.” — Nome, tipo de serviço</p></section>
+<section><span class="tag">Suero: faixa do Instagram</span><h2>Instagram</h2><div class="insta"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div></section>
+<section class="foot"><span class="tag">Suero: contato no rodapé de todas as páginas. Aqui WhatsApp e Instagram em destaque; e-mail discreto</span><div><b>WhatsApp</b><br>+55 … (principal)</div><div><b>Instagram</b><br>@…</div><div>Local<br>Cidade, UF<br><small>e-mail pequeno, no rodapé</small></div></section></div>
+
+<p class="sep">Mapa do site</p>
+<div class="page"><section><span class="tag">Baseado na estrutura da Suero, sem loja nem login</span>
+<div class="map"><div><b>Home</b>abertura · trabalhos · serviços · sobre · Instagram · contato</div><div><b>Portfólio</b>grade de casos<br>↳ Caso (página)</div><div><b>Serviços</b>lista de 4 cartões<br>↳ Serviço (página)</div><div><b>Sobre</b>retrato + texto + formação</div><div><b>Contato</b>formulário + WhatsApp, e-mail, local</div></div>
+<p style="margin-top:16px;font-size:12px">Botões fixos de WhatsApp e Instagram em todas as páginas (veja abaixo). Menu fixo, uma linha, sem submenus: Portfólio · Serviços · Sobre · Contato. Rodapé em todas as páginas com WhatsApp, e-mail, local e Instagram. No celular o menu vira botão que abre uma lista em tela cheia.</p></section></div>
+
+<p class="sep">Portfólio</p>
+<div class="page"><div class="nav"><div class="logo">LOGO Marcos Lima</div><ul><li>Portfólio</li><li>Serviços</li><li>Sobre</li><li>Contato</li></ul></div><section><span class="tag">Suero: grade de casos, cada um com título e crédito (fotógrafo, modelo, data)</span><h2>Portfólio</h2>
+<div class="grid3"><div><div class="ph">caso</div><p>NOME<br>autoral/cliente, data. Fotografia: …</p></div><div><div class="ph">caso</div><p>NOME<br>…</p></div><div><div class="ph">caso</div><p>NOME<br>…</p></div><div><div class="ph">caso</div><p>NOME<br>…</p></div><div><div class="ph">caso</div><p>NOME<br>…</p></div><div><div class="ph">caso</div><p>NOME<br>…</p></div></div></section></div>
+<p class="sep">Caso (página interna)</p>
+<div class="page"><div class="nav"><div class="logo">LOGO Marcos Lima</div><ul><li>Portfólio</li><li>Serviços</li><li>Sobre</li><li>Contato</li></ul></div><section class="stack"><span class="tag">Suero: título, créditos e fotos empilhadas em largura cheia; no fim, outros casos</span>
+<h2 style="text-align:left">Nome do caso</h2><p style="margin-bottom:20px;font-size:12px">Tipo, data. Maquiagem: Marcos Lima. Fotografia: … Modelo: …</p>
+<div class="ph" style="height:340px">FOTO 1</div><div class="ph" style="height:340px">FOTO 2</div><div class="ph" style="height:240px">FOTO 3 (e mais)</div>
+<h3 style="margin-top:30px;text-align:center">Outros casos</h3><div class="insta" style="grid-template-columns:repeat(4,1fr)"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div></section></div>
+<p class="sep">Serviços e Serviço</p>
+<div class="page"><div class="nav"><div class="logo">LOGO Marcos Lima</div><ul><li>Portfólio</li><li>Serviços</li><li>Sobre</li><li>Contato</li></ul></div><section><span class="tag">Suero: dois por linha, foto grande, título e uma frase</span><h2>Serviços</h2>
+<div class="two"><div><div class="ph" style="height:220px;margin-bottom:8px">foto</div><p style="text-align:center">NOIVAS<br><small>uma frase</small></p></div><div><div class="ph" style="height:220px;margin-bottom:8px">foto</div><p style="text-align:center">SOCIAL<br><small>uma frase</small></p></div><div><div class="ph" style="height:220px;margin-bottom:8px">foto</div><p style="text-align:center">EDITORIAL<br><small>uma frase</small></p></div><div><div class="ph" style="height:220px;margin-bottom:8px">foto</div><p style="text-align:center">AULAS<br><small>uma frase</small></p></div></div></section>
+<section><span class="tag">Suero: título, descrição, o que enviar como referência, botão de agendar</span><h2 style="text-align:left">Serviço: Noivas</h2><div class="two"><div class="ph" style="height:260px">FOTO</div><div><p>O que inclui.</p><br><p>Como funciona e o que enviar de referência.</p><div class="line"></div><span class="btn">Agendar pelo WhatsApp</span></div></div></section></div>
+<p class="sep">Sobre e Contato</p>
+<div class="page"><div class="nav"><div class="logo">LOGO Marcos Lima</div><ul><li>Portfólio</li><li>Serviços</li><li>Sobre</li><li>Contato</li></ul></div><section><span class="tag">Suero: retrato em oval e texto corrido</span><div class="two"><div class="ph" style="height:340px;border-radius:50%">RETRATO</div><div><h2 style="text-align:left">Marcos Lima</h2><p>Quem é, formação, experiência, com quem trabalhou. Link para o portfólio.</p></div></div></section>
+<section><span class="tag">Sem formulário: WhatsApp e Instagram são os caminhos principais; e-mail só em texto pequeno</span><h2>Contato</h2>
+<div class="two"><div style="text-align:center"><span class="btn" style="display:block;margin-bottom:12px">◯ Chamar no WhatsApp</span><span class="btn" style="display:block">◯ Instagram @…</span></div><div><p>Local: Cidade, UF</p><p style="font-size:11px;color:#888;margin-top:20px">E-mail: contato@…</p><p style="margin-top:12px;font-size:12px">Texto curto: "Mande uma mensagem com data, local e referências."</p></div></div></section></div>
+
+<p class="sep">Botões de contato fixos</p>
+<div class="page"><section><span class="tag">Aparecem depois da intro, em todas as páginas. Ícones Phosphor Light, linha fina, sem o verde do WhatsApp.</span>
+<div class="two">
+<div><h3>Desktop</h3><div style="position:relative;height:320px;border:1px solid #888;margin-right:20px"><div class="nav" style="padding:12px 20px"><div class="logo">LOGO</div><ul><li>Portfólio</li><li>Serviços</li><li>Sobre</li><li>Contato</li></ul></div><div class="ph" style="height:230px;margin:0 20px">CONTEÚDO DA PÁGINA</div><div class="side"><i>WA</i><i>IG</i></div></div><p style="font-size:12px;margin-top:8px">Lateral direita, no meio da altura, sempre visíveis. Pequenos, para não competir com as fotos.</p></div>
+<div><h3>Celular</h3><div class="phone"><div class="nav" style="padding:12px"><div class="logo">LOGO</div><span>☰</span></div><div class="ph" style="height:300px;margin:0 12px">FOTO / CONTEÚDO</div><div class="bar"><span>WhatsApp</span><span>Instagram</span></div></div><p style="font-size:12px;margin-top:8px;text-align:center">Barra fina embaixo, ao alcance do polegar. Não cobre a foto, que termina acima dela.</p></div>
+</div></section></div>
+<p class="note" style="margin-top:8px">Ordem: intro, home, mapa do site e páginas internas. Referência de estrutura: site da Suero inteiro. Os botões fixos não aparecem durante a intro. Fora do escopo por ser de loja ou de curso: carrinho, login, contador de curtidas e comentários nos casos, página de curso.</p></body></html>

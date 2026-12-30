@@ -1,0 +1,32 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import BaseButton from '@/components/base/BaseButton.vue'
+import EnsaioModal from '@/components/base/EnsaioModal.vue'
+import GaleriaTiras from '@/components/base/GaleriaTiras.vue'
+import MeiaLua from '@/components/base/MeiaLua.vue'
+import { vRevelar } from '@/composables/revelar'
+import { foto } from '@/content/ensaios'
+import { trabalhos } from '@/content/home'
+
+const modal = ref<InstanceType<typeof EnsaioModal>>()
+const capas = trabalhos.map(({ ensaio, capa }) => foto(ensaio, capa))
+
+function abrir(i: number) {
+  const trabalho = trabalhos[i]
+  if (trabalho) modal.value?.abrir(trabalho.ensaio, trabalho.capa - 1)
+}
+</script>
+
+<template>
+  <section class="relative py-esp-7 md:py-esp-9">
+    <MeiaLua lado="esquerda" class="-top-[clamp(140px,23vw,340px)]" />
+    <div class="container-site">
+      <h2 v-revelar class="mb-esp-6 text-center">Trabalhos</h2>
+      <GaleriaTiras v-revelar :fotos="capas" class="h-[85svh] md:h-[80svh]" @abrir="abrir" />
+      <p class="mt-esp-6 text-center">
+        <BaseButton para="/portfolio">Ver portfólio completo</BaseButton>
+      </p>
+      <EnsaioModal ref="modal" />
+    </div>
+  </section>
+</template>

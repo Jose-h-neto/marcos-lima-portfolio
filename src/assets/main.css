@@ -1,1 +1,107 @@
-@import 'tailwindcss';
+@import '@fontsource/tenor-sans/latin-400.css';
+@import '@fontsource/josefin-sans/latin-300.css';
+@import '@fontsource/josefin-sans/latin-400.css';
+@import '@fontsource/josefin-sans/latin-600.css';
+/* Procura classes só em src/, para não ler os HTML de docs/. */
+@import 'tailwindcss' source('..');
+@import './tokens.css';
+@import './botoes.css';
+
+@custom-variant escuro (&:where([data-theme='escuro'], [data-theme='escuro'] *));
+
+@layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* Barra de rolagem fina e reta, nas cores do site. O Firefox só aceita cor e espessura. */
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-color: var(--foco) transparent;
+      scrollbar-width: thin;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--fundo);
+  }
+
+  /* A borda na cor do fundo deixa o traço mais fino que a área de clique. */
+  ::-webkit-scrollbar-thumb {
+    background: var(--foco);
+    border: 3px solid var(--fundo);
+  }
+
+  ::-webkit-scrollbar-thumb:is(:hover, :active) {
+    background: var(--acento);
+    border-width: 2px;
+  }
+
+  html[data-intro],
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    @apply granulado bg-fundo font-sans text-corpo text-texto;
+    font-variant-numeric: lining-nums;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-normal uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  h1 {
+    @apply text-h1;
+  }
+
+  h2 {
+    @apply text-h2;
+  }
+
+  h3 {
+    @apply text-h3;
+    letter-spacing: 0.14em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--foco);
+    outline-offset: 3px;
+  }
+}
+
+@utility container-site {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+
+/* Textura do fundo da página. Quem cobre o fundo (navbar, menu, modal) repete, para não destoar. */
+@utility granulado {
+  background-image: var(--grao);
+  background-size: 128px;
+}
+
+@utility rotulo {
+  font-size: var(--text-rotulo);
+  line-height: var(--text-rotulo--line-height);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/*
+ * A Josefin Sans reserva mais espaço abaixo das letras do que acima, e o texto centralizado fica alto.
+ * Aqui a caixa vai só do topo das maiúsculas à linha de base: o centro dela é o centro das letras.
+ * Usar no elemento que contém o texto, dentro do flex que centraliza.
+ */
+@utility texto-centrado {
+  text-box: trim-both cap alphabetic;
+}
