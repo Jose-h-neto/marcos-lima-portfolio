@@ -43,3 +43,9 @@ docs/referencias/
 
 # Pasta temporaria da pre-renderizacao
 .vite-ssg-temp
+
+# Material interno: fica so no computador
+/assets/
+/docs/decisoes.md
+/docs/perguntas-marcos.txt
+/PRIMEIRO-PROMPT.md
