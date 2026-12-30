@@ -48,7 +48,7 @@ export const descricoes: Record<NomeEnsaio, string[]> = {
   ],
   'noiva-lirios': [
     'Maquiagem de noiva com pele luminosa, sombra em tons de marrom e batom pêssego, com véu e buquê de lírios',
-    'Maquiador aplica batom com pincel em uma noiva de olhos fechados',
+    'Marcos Lima aplica batom com pincel em uma noiva de olhos fechados',
     'Mão com aliança e unhas claras segurando um terço, ao lado do buquê de rosas e lírios brancos',
     'Maquiagem de noiva com pele natural e batom rosado, com cabelo preso e roupão branco de renda',
     'Noiva sorrindo de olhos fechados, com sombra em marrom-claro e batom rosado, segurando um frasco de perfume',
