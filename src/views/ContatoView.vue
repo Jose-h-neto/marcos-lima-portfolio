@@ -50,18 +50,24 @@ async function enviar() {
 <template>
   <section class="relative py-esp-6 md:py-esp-7">
     <MeiaLua lado="esquerda" class="top-esp-6" />
-    <div class="container-site grid gap-esp-6 md:grid-cols-2">
+    <!-- Sem e-mail, não há para onde o formulário mandar: ficam só o WhatsApp e o Instagram. -->
+    <div class="container-site grid gap-esp-6" :class="{ 'md:grid-cols-2': site.email }">
       <div v-revelar class="grid content-start justify-items-start gap-esp-4 md:pr-esp-6">
         <h1 class="text-h3">Contato</h1>
         <p class="font-display text-h1 text-acento">Vamos conversar?</p>
         <p class="text-balance">
           Escreva para marcar um horário, propor um trabalho ou tirar uma dúvida.
         </p>
-        <p>Atendo no Salão Clip, em {{ site.cidade }}.</p>
-        <BaseButton :href="site.whatsapp.url">Prefiro o WhatsApp</BaseButton>
+        <p>Atendo no {{ site.salao }}, em {{ site.cidade }}.</p>
+        <BaseButton v-if="site.email" :href="site.whatsapp.url">Prefiro o WhatsApp</BaseButton>
+        <div v-else class="flex flex-wrap items-center gap-x-esp-5 gap-y-esp-2">
+          <BaseButton :href="site.whatsapp.url" solido>Chamar no WhatsApp</BaseButton>
+          <BaseButton :href="site.instagram.url">Ver o Instagram</BaseButton>
+        </div>
       </div>
 
       <form
+        v-if="site.email"
         ref="formulario"
         v-revelar
         novalidate

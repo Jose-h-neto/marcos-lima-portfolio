@@ -75,25 +75,31 @@ function aguardarImagem(el: HTMLElement) {
   }
 }
 
-const observador = new IntersectionObserver(
-  (entradas) => {
-    for (const { isIntersecting, target } of entradas) {
-      if (!isIntersecting) continue
-      observador.unobserve(target)
-      aguardarImagem(target as HTMLElement)
-    }
-  },
-  { rootMargin: '0px 0px -10% 0px' },
-)
+let observador: IntersectionObserver | undefined
+
+// Criado no primeiro uso: no build, que roda sem navegador, ele não existe.
+const observar = (el: HTMLElement) => {
+  observador ??= new IntersectionObserver(
+    (entradas, este) => {
+      for (const { isIntersecting, target } of entradas) {
+        if (!isIntersecting) continue
+        este.unobserve(target)
+        aguardarImagem(target as HTMLElement)
+      }
+    },
+    { rootMargin: '0px 0px -10% 0px' },
+  )
+  observador.observe(el)
+}
 
 export const vRevelar: Directive<HTMLElement> = {
   mounted(el) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     el.style.opacity = '0'
-    observador.observe(el)
+    observar(el)
   },
   unmounted(el) {
-    observador.unobserve(el)
+    observador?.unobserve(el)
     prontas.delete(el)
   },
 }

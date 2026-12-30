@@ -1,4 +1,4 @@
-import { foto, type NomeEnsaio } from './ensaios'
+import { foto, type Foto, type NomeEnsaio } from './ensaios'
 
 // `foco` é o ponto da foto que não pode ser cortado (object-position).
 export const hero = {
@@ -71,17 +71,16 @@ export const servicos = [
   },
 ]
 
-// MOCK: textos, notas e fotos são de exemplo. As modelos não deram estes depoimentos:
-// trocar tudo por material real, com autorização, antes de publicar.
-// `zoom` e `foco` enquadram o rosto na miniatura.
-export const depoimentos = [
-  { foto: foto('casaco-pelucia', 1), zoom: 1.75, foco: '48% 31%' },
-  { foto: foto('delineado-jardim', 1), zoom: 1.3, foco: '14% 43%' },
-  { foto: foto('ondas-fundo-marrom', 1), zoom: 1.75, foco: '50% 19%' },
-].map((exemplo, i) => ({
-  ...exemplo,
-  id: i + 1,
-  nota: 5,
-  frase: 'Depoimento de exemplo. Aqui entra uma frase curta.',
-  autoria: `Nome ${i + 1}, tipo de serviço`,
-}))
+export interface Depoimento {
+  id: number
+  frase: string
+  autoria: string
+  nota: number
+  foto: Foto
+  /** `zoom` e `foco` enquadram o rosto na miniatura. */
+  zoom: number
+  foco: string
+}
+
+// Só depoimentos reais e com autorização. Enquanto a lista estiver vazia, a seção não aparece.
+export const depoimentos: Depoimento[] = []

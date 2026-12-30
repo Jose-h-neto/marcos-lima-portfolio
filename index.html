@@ -1,13 +1,12 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="claro">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Marcos Lima · Maquiador</title>
-    <meta name="description" content="Portfólio do maquiador Marcos Lima." />
+    <!-- Título, descrição e prévia de cada página: src/content/paginas.ts -->
     <script>
       // Aplica o tema antes da primeira pintura, para não piscar.
       ;(function () {
@@ -17,9 +16,15 @@
         } catch (e) {}
         // O site é claro por padrão; o escuro só entra se a pessoa escolher.
         document.documentElement.dataset.theme = tema === 'escuro' ? 'escuro' : 'claro'
-        // A intro roda a cada carregamento, menos para quem pede menos movimento.
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-          document.documentElement.dataset.intro = ''
+        // A intro é um efeito por cima da página pronta: sem JavaScript, ela nem aparece.
+        // Roda a cada carregamento, menos para quem pede menos movimento.
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        document.documentElement.dataset.intro = ''
+        // Se o app não carregar, a intro sai sozinha e o conteúdo fica à vista.
+        setTimeout(function () {
+          if (!document.getElementById('app').__vue_app__)
+            document.documentElement.removeAttribute('data-intro')
+        }, 5000)
       })()
     </script>
   </head>

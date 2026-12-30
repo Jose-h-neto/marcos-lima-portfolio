@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 import LogoMarca from '@/components/base/LogoMarca.vue'
 import { introAtiva, liberarSite } from '@/composables/intro'
 
 // Logo, um traço vem de cima e outro de baixo, eles se unem, abrem e escurecem a tela, o site aparece.
 // Qualquer toque, tecla ou rolagem pula.
-const naTela = ref(introAtiva.value)
-const visivel = ref(!document.hidden)
+// Já vem no HTML, por cima da página pronta, e só aparece com `data-intro` (ver o fim do arquivo).
+const naTela = ref(true)
+const visivel = ref(true)
+const linha = useTemplateRef('linha')
 const saindo = ref(false)
 
 const controle = new AbortController()
@@ -28,12 +30,18 @@ function comecar() {
 }
 
 onMounted(() => {
-  if (!naTela.value) return
+  if (!introAtiva.value) {
+    naTela.value = false
+    return
+  }
+  visivel.value = !document.hidden
   const { signal } = controle
   for (const evento of ['pointerdown', 'keydown', 'wheel', 'touchmove'])
     window.addEventListener(evento, sair, { signal, passive: true })
   document.addEventListener('visibilitychange', comecar, { signal })
   comecar()
+  // Em conexão lenta, a animação pode ter acabado antes de o app chegar.
+  if (linha.value?.getAnimations().every((a) => a.playState === 'finished')) sair()
 })
 
 onBeforeUnmount(() => {
@@ -54,7 +62,7 @@ function aoTerminar(evento: AnimationEvent) {
     aria-hidden="true"
     @transitionend.self="naTela = false"
   >
-    <span class="linha absolute inset-0" @animationend="aoTerminar" />
+    <span ref="linha" class="linha absolute inset-0" @animationend="aoTerminar" />
     <LogoMarca versao="beauty" class="logo relative h-(--logo)" />
   </div>
 </template>
@@ -140,5 +148,12 @@ function aoTerminar(evento: AnimationEvent) {
   to {
     clip-path: inset(0);
   }
+}
+</style>
+
+<style>
+/* Sem a marca que o JavaScript põe no <html>, a intro não existe. Saindo, ela ainda precisa esmaecer. */
+html:not([data-intro]) .intro:not(.saindo) {
+  display: none;
 }
 </style>

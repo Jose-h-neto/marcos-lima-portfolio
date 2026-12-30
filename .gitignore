@@ -40,3 +40,6 @@ __screenshots__/
 
 # Prints de sites de terceiros (nao publicar)
 docs/referencias/
+
+# Pasta temporaria da pre-renderizacao
+.vite-ssg-temp

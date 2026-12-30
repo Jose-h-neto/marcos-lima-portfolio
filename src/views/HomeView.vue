@@ -5,6 +5,7 @@ import HomeInstagram from '@/components/home/HomeInstagram.vue'
 import HomeServicos from '@/components/home/HomeServicos.vue'
 import HomeSobre from '@/components/home/HomeSobre.vue'
 import HomeTrabalhos from '@/components/home/HomeTrabalhos.vue'
+import { depoimentos } from '@/content/home'
 </script>
 
 <template>
@@ -12,6 +13,6 @@ import HomeTrabalhos from '@/components/home/HomeTrabalhos.vue'
   <HomeTrabalhos />
   <HomeServicos />
   <HomeSobre />
-  <HomeDepoimentos />
+  <HomeDepoimentos v-if="depoimentos.length" />
   <HomeInstagram />
 </template>

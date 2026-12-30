@@ -39,6 +39,7 @@ import { site } from '@/content/site'
           <BaseIcon nome="local" /><span class="texto-centrado">{{ site.cidade }}</span>
         </p>
         <a
+          v-if="site.email"
           :href="`mailto:${site.email}`"
           class="inline-flex min-h-11 items-center gap-esp-2 text-pequeno text-texto-fraco"
           ><BaseIcon nome="email" class="size-5" /><span class="texto-centrado traco">{{

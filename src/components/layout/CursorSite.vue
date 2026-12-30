@@ -51,10 +51,11 @@ const soltar = () => (apertado.value = false)
 const sair = () => (visivel.value = false)
 
 // O ensaio abre na camada de cima do navegador. Reabrir o popover põe o cursor acima dele.
-const observador = new MutationObserver(() => {
+let observador: MutationObserver | undefined
+function reabrir() {
   cursor.value?.hidePopover()
   cursor.value?.showPopover()
-})
+}
 
 const controle = new AbortController()
 
@@ -63,6 +64,7 @@ onMounted(() => {
   const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches
   if (!comMouse || reduzido || !cursor.value?.showPopover) return
   cursor.value.showPopover()
+  observador = new MutationObserver(reabrir)
   observador.observe(document.body, { attributes: true, attributeFilter: ['open'], subtree: true })
   const opcoes = { signal: controle.signal, capture: true, passive: true }
   document.addEventListener('pointermove', aoMover, opcoes)
@@ -75,7 +77,7 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   controle.abort()
-  observador.disconnect()
+  observador?.disconnect()
   document.documentElement.classList.remove('cursor-proprio')
 })
 </script>
