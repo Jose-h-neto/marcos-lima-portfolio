@@ -21,7 +21,8 @@ const opcoes = [
   'Outro assunto',
 ]
 
-// O site não tem servidor: o envio abre o e-mail da pessoa com a mensagem pronta.
+// O site não tem servidor: o envio abre o app da pessoa com a mensagem pronta.
+// Enquanto não há e-mail em site.ts, ela vai para o WhatsApp.
 async function enviar() {
   erros.nome = dados.nome.trim() ? '' : 'Escreva o seu nome.'
   erros.mensagem = dados.mensagem.trim() ? '' : 'Escreva a sua mensagem.'
@@ -33,17 +34,21 @@ async function enviar() {
   }
 
   const assunto = `Contato pelo site: ${dados.nome.trim()}`
-  const corpo = [
+  const linhas = [
     `Nome: ${dados.nome.trim()}`,
     dados.assunto && `Assunto: ${dados.assunto}`,
     dados.data && `Data: ${dados.data.split('-').reverse().join('/')}`,
     '',
     dados.mensagem.trim(),
-  ]
-    .filter((linha, i) => linha || i === 3)
-    .join('\r\n')
+  ].filter((linha, i) => linha || i === 3)
 
-  window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`
+  if (site.email) {
+    const corpo = encodeURIComponent(linhas.join('\r\n'))
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(assunto)}&body=${corpo}`
+  } else {
+    const texto = encodeURIComponent([assunto, ...linhas.slice(1)].join('\n'))
+    window.open(`${site.whatsapp.url}?text=${texto}`, '_blank', 'noopener')
+  }
   aberto.value = true
 }
 </script>
@@ -51,8 +56,7 @@ async function enviar() {
 <template>
   <section class="relative py-esp-6 md:py-esp-7">
     <MeiaLua lado="esquerda" class="top-esp-6" />
-    <!-- Sem e-mail, não há para onde o formulário mandar: ficam só o WhatsApp e o Instagram. -->
-    <div class="container-site grid gap-esp-6" :class="{ 'md:grid-cols-2': site.email }">
+    <div class="container-site grid gap-esp-6 md:grid-cols-2">
       <div v-revelar class="grid content-start justify-items-start gap-esp-4 md:pr-esp-6">
         <h1 class="text-h3">Contato</h1>
         <p class="font-display text-h1 text-acento">Vamos conversar?</p>
@@ -61,14 +65,10 @@ async function enviar() {
         </p>
         <p>Atendo no {{ site.salao }}, em {{ site.cidade }}.</p>
         <BaseButton v-if="site.email" :href="site.whatsapp.url">Prefiro o WhatsApp</BaseButton>
-        <div v-else class="flex flex-wrap items-center gap-x-esp-5 gap-y-esp-2">
-          <BaseButton :href="site.whatsapp.url" solido>Chamar no WhatsApp</BaseButton>
-          <BaseButton :href="site.instagram.url">Ver o Instagram</BaseButton>
-        </div>
+        <BaseButton v-else :href="site.instagram.url">Ver o Instagram</BaseButton>
       </div>
 
       <form
-        v-if="site.email"
         ref="formulario"
         v-revelar
         novalidate
@@ -102,11 +102,17 @@ async function enviar() {
           :erro="erros.mensagem"
         />
         <div class="grid justify-items-start gap-esp-3">
-          <BaseButton solido>Enviar por e-mail</BaseButton>
+          <BaseButton solido>{{
+            site.email ? 'Enviar por e-mail' : 'Enviar pelo WhatsApp'
+          }}</BaseButton>
           <p role="status" class="text-pequeno text-texto-fraco">
-            <template v-if="aberto">
+            <template v-if="aberto && site.email">
               A mensagem está pronta no seu app de e-mail, é só enviar. Se ele não abriu, escreva
               para {{ site.email }} ou me chame no WhatsApp.
+            </template>
+            <template v-else-if="aberto">
+              A mensagem está pronta no WhatsApp, é só enviar. Se ele não abriu, me chame no
+              <span class="whitespace-nowrap">{{ site.whatsapp.rotulo }}</span>.
             </template>
           </p>
         </div>

@@ -15,7 +15,8 @@ export const site = {
   },
   salao: 'Salão Clip',
   cidade: 'Belo Horizonte',
-  // Vazio até o Marcos passar o real. Enquanto isso, o e-mail do rodapé e o formulário não aparecem.
+  // Vazio até o Marcos passar o real. Enquanto isso, o rodapé não mostra e-mail e o formulário do
+  // Contato envia pelo WhatsApp.
   email: '',
 }
 
