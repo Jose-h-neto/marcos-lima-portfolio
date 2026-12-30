@@ -16,13 +16,12 @@
   --acento-hover: #2b1d16;
   --destaque: #bb3239; /* Batom: só no item ativo/hover do menu */
   --erro: #9b2226;
-  --foco: #8a6450; /* Argila escurecida: o contorno precisa de 3:1 também sobre Osso e grão */
+  --foco: #8a6450; /* Argila escurecida: o contorno precisa de 3:1 também sobre Osso */
   --degrade: color-mix(
     in oklab,
     var(--linha) 85%,
     var(--fundo)
   ); /* ponta quente dos semicírculos (MeiaLua) */
-  --grao: url('./grao-claro.png');
   --cortina: #15100d; /* tela escura da intro */
   /* Só nos ícones de contato. Verde escurecido para ter contraste sobre Papel e Osso. */
   --whatsapp: #0f8043;
@@ -43,11 +42,23 @@
   --destaque: #e05a60;
   --erro: #f08a8e;
   --degrade: color-mix(in oklab, var(--linha) 55%, var(--fundo));
-  --grao: url('./grao-escuro.png');
   --cortina: #2b1d16;
   --foco: #a9816b;
   --whatsapp: #b5dfc3;
   --instagram: #f0bfd3;
+}
+
+/* Texto sobre foto, na abertura do celular: claro nos dois temas, com um véu Tinta por trás. */
+@media (max-width: 760px) {
+  .sobre-foto {
+    --texto: #f0e9e2;
+    --texto-fraco: #f0e9e2;
+    --acento: #f0e9e2;
+    --acento-texto: #15100d;
+    --destaque: #e05a60;
+    --foco: #f0e9e2;
+    color: var(--texto);
+  }
 }
 
 /* Cores que mudam com o tema: a utility aponta para a variável semântica. */

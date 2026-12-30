@@ -17,7 +17,7 @@ const modal = ref<InstanceType<typeof EnsaioModal>>()
     <MeiaLua lado="esquerda" class="top-[42%]" />
     <MeiaLua lado="direita" class="top-[76%]" />
     <div class="container-site grid gap-esp-6 pt-esp-5 pb-esp-7 md:pt-esp-6 md:pb-esp-9">
-      <h1 class="text-h3">Portfólio</h1>
+      <h1 class="centro-no-celular text-h3">Portfólio</h1>
       <div v-for="(faixa, i) in portfolio" :key="i" class="flex flex-col gap-esp-6 md:flex-row">
         <BlocoEnsaio
           v-for="bloco in faixa"

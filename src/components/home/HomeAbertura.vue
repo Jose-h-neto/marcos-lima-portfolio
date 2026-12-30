@@ -2,6 +2,7 @@
 import { onMounted, ref } from 'vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseIcon from '@/components/base/BaseIcon.vue'
+import type { Foto } from '@/content/ensaios'
 import { hero } from '@/content/home'
 import { site } from '@/content/site'
 
@@ -13,6 +14,9 @@ function mudar(passo: 1 | -1) {
   const total = hero.slides.length
   atual.value = (atual.value + passo + total) % total
 }
+
+// No celular a foto cobre 80% da altura da tela, então é mais larga que ela.
+const alturaTotal = ({ largura, altura }: Foto) => `${Math.round((largura / altura) * 80)}vh`
 
 onMounted(() => {
   // As outras fotos só carregam depois da primeira.
@@ -27,10 +31,10 @@ onMounted(() => {
     <h1 class="sr-only">{{ site.nome }}, {{ site.profissao }} em {{ site.cidade }}</h1>
 
     <div
-      class="texto flex flex-col justify-center gap-esp-4 py-esp-5 md:pt-22 pr-esp-4 max-md:order-2 md:pr-esp-7"
+      class="texto sobre-foto flex flex-col justify-center gap-esp-3 md:gap-esp-4 md:py-esp-5 md:pt-22 md:pr-esp-7"
     >
       <p
-        class="convite rotulo flex min-h-10 items-center self-start rounded-full border border-acento px-5 text-acento max-[350px]:px-4 max-[350px]:tracking-[0.14em] md:max-lg:px-4 md:max-lg:tracking-[0.14em]"
+        class="convite rotulo flex min-h-10 items-center rounded-full md:self-start border border-acento px-5 text-acento max-[350px]:px-4 max-[350px]:tracking-[0.14em] md:max-lg:px-4 md:max-lg:tracking-[0.14em]"
       >
         <span class="texto-centrado">{{ hero.rotulo }}</span>
       </p>
@@ -42,7 +46,7 @@ onMounted(() => {
         }}</span>
       </p>
       <div class="botoes flex flex-wrap items-center gap-x-esp-5 gap-y-esp-2 md:mt-esp-3">
-        <!-- No celular o WhatsApp já está na barra logo abaixo. -->
+        <!-- No celular o WhatsApp já está na barra de baixo, e a foto ocupa a tela inteira. -->
         <BaseButton :href="site.whatsapp.url" solido class="max-md:hidden">
           Chamar no WhatsApp
         </BaseButton>
@@ -59,8 +63,8 @@ onMounted(() => {
             :srcset="slide.foto.srcset"
             :sizes="
               slide.foto.largura > slide.foto.altura
-                ? '(max-width: 760px) 160vw, 90vw'
-                : '(max-width: 760px) 100vw, 50vw'
+                ? `(max-width: 760px) ${alturaTotal(slide.foto)}, 90vw`
+                : `(max-width: 760px) ${alturaTotal(slide.foto)}, 50vw`
             "
             :alt="slide.foto.alt"
             :aria-hidden="i !== atual"
@@ -71,6 +75,8 @@ onMounted(() => {
           />
         </template>
       </div>
+
+      <span class="veu absolute inset-0 md:hidden" aria-hidden="true" />
 
       <!-- Cada lateral da foto é clicável de cima a baixo; a seta só mostra onde. -->
       <button
@@ -139,16 +145,73 @@ onMounted(() => {
   font-size: 0.5em;
 }
 
-/* Alinha o texto com a logo. */
-.texto {
-  padding-left: max(24px, (100vw - 1240px) / 2);
-}
+/* No celular: foto na tela inteira, texto centralizado na parte de baixo, sobre um véu. */
+@media (max-width: 760px) {
+  .hero {
+    --barra-contato: calc(3rem + env(safe-area-inset-bottom));
+    /* Quanto o texto ocupa abaixo da foto. É fixo, então vale para tela alta ou baixa. */
+    --base: calc(var(--barra-contato) + 9rem);
+  }
 
-.palco {
-  height: calc(52svh + 4.5rem);
+  .texto,
+  .palco {
+    grid-area: 1 / 1;
+  }
+
+  .palco {
+    height: 100svh;
+    min-height: 30rem;
+  }
+
+  /* Só o botão recebe o toque; o resto passa para as laterais da foto. */
+  .texto {
+    z-index: 1;
+    align-items: center;
+    align-self: end;
+    padding: 0 24px calc(var(--barra-contato) + 3.25rem);
+    text-align: center;
+    pointer-events: none;
+  }
+
+  .botoes {
+    pointer-events: auto;
+  }
+
+  /* A foto termina antes do texto e se funde no Tinta: o rosto sobe e a boca não fica coberta. */
+  .palco {
+    background: #15100d;
+  }
+
+  .fotos {
+    bottom: var(--base);
+  }
+
+  .veu {
+    background: linear-gradient(
+      to top,
+      rgb(21 16 13) var(--base),
+      rgb(21 16 13 / 0.75) calc(var(--base) + 5rem),
+      rgb(21 16 13 / 0.4) calc(var(--base) + 9rem),
+      transparent calc(var(--base) + 15rem)
+    );
+  }
+
+  .controles {
+    bottom: var(--barra-contato);
+  }
+
+  /* As setas ficam no meio da foto, acima do texto. */
+  .hero .lateral {
+    padding-bottom: var(--base);
+  }
 }
 
 @media (min-width: 761px) {
+  /* Alinha o texto com a logo. */
+  .texto {
+    padding-left: max(24px, (100vw - 1240px) / 2);
+  }
+
   .frase {
     font-size: clamp(2.75rem, 6.6vw, 6.25rem);
   }
@@ -159,6 +222,25 @@ onMounted(() => {
 
   .palco {
     height: 100%;
+  }
+}
+
+/* Celular deitado: sobra pouca altura, então só a frase e o botão. */
+@media (max-width: 760px) and (max-height: 480px) {
+  .convite {
+    display: none;
+  }
+
+  .palco {
+    min-height: 100svh;
+  }
+
+  .frase {
+    font-size: 2.75rem;
+  }
+
+  .hero {
+    --base: calc(var(--barra-contato) + 5rem);
   }
 }
 
@@ -228,7 +310,12 @@ onMounted(() => {
 /* Os fios ficam sempre sobre a foto: Osso com um véu Tinta, nos dois temas. */
 .controles {
   color: #f0e9e2;
-  background: linear-gradient(to top, rgb(21 16 13 / 0.55), transparent);
+}
+
+@media (min-width: 761px) {
+  .controles {
+    background: linear-gradient(to top, rgb(21 16 13 / 0.55), transparent);
+  }
 }
 
 .lateral {

@@ -15,6 +15,9 @@ const route = useRoute()
 // Na home a logo leva "Beauty"; nas outras páginas, não.
 const naHome = computed(() => route.path === '/')
 
+// No celular, a barra some no topo da home: fica só um degradê sobre a foto da abertura.
+const sobreFoto = computed(() => naHome.value && !compacto.value && !menuAberto.value)
+
 // O router ignora a âncora: sem isto, Serviços ficaria marcado na home inteira.
 const atual = (rota: string) => (rota.includes('#') ? 'false' : 'page')
 
@@ -52,8 +55,11 @@ onBeforeUnmount(() => {
 <template>
   <!-- A barra é fixa e o espaço dela é reservado no App: encolher não empurra a página. -->
   <header
-    class="granulado fixed inset-x-0 top-0 z-20"
-    :class="menuAberto ? 'bg-fundo' : 'bg-fundo/50 backdrop-blur-xl escuro:bg-fundo/60'"
+    class="barra fixed inset-x-0 top-0 z-20"
+    :class="[
+      menuAberto ? 'bg-fundo' : 'bg-fundo/50 backdrop-blur-xl escuro:bg-fundo/60',
+      { 'sobre-foto': sobreFoto },
+    ]"
   >
     <nav
       aria-label="Principal"
@@ -101,12 +107,12 @@ onBeforeUnmount(() => {
           <summary class="rotulo flex min-h-11 cursor-pointer list-none items-center">
             <span class="texto-centrado">Menu</span>
           </summary>
-          <ul class="granulado absolute inset-x-0 top-full bg-fundo px-esp-4 pb-esp-4">
+          <ul class="absolute inset-x-0 top-full bg-fundo px-esp-4 pb-esp-4">
             <li v-for="item in menu" :key="item.rota">
               <RouterLink
                 :to="item.rota"
                 :aria-current-value="atual(item.rota)"
-                class="link-menu w-full"
+                class="link-menu w-full justify-center"
                 @click="menuAberto = false"
               >
                 <span class="texto-centrado">{{ item.nome }}</span>
@@ -120,6 +126,32 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+@media (max-width: 760px) {
+  .barra {
+    transition: background-color 0.3s;
+  }
+
+  .barra::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -40px;
+    z-index: -1;
+    background: linear-gradient(rgb(21 16 13 / 0.65), rgb(21 16 13 / 0.46) 50%, transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .barra.sobre-foto {
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .barra.sobre-foto::before {
+    opacity: 1;
+  }
+}
+
 .link-menu {
   display: inline-flex;
   align-items: center;

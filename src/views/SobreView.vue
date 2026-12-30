@@ -10,7 +10,7 @@ import { paginaSobre as sobre } from '@/content/sobre'
   <section class="relative py-esp-6 md:py-esp-7">
     <MeiaLua lado="esquerda" class="top-esp-8" />
     <div class="container-site grid items-center gap-esp-6 md:grid-cols-2">
-      <div v-revelar class="grid gap-esp-4 md:pr-esp-6">
+      <div v-revelar class="centro-no-celular grid gap-esp-4 md:pr-esp-6">
         <h1 class="text-h3">Sobre</h1>
         <p class="frase font-display text-acento">{{ sobre.frase }}</p>
         <p v-for="paragrafo in sobre.apresentacao" :key="paragrafo">{{ paragrafo }}</p>
@@ -45,7 +45,7 @@ import { paginaSobre as sobre } from '@/content/sobre'
           class="w-full"
         />
       </div>
-      <div v-revelar class="grid gap-esp-4 md:pl-esp-4">
+      <div v-revelar class="centro-no-celular grid gap-esp-4 md:pl-esp-4">
         <h2>{{ sobre.equipe.titulo }}</h2>
         <p v-for="paragrafo in sobre.equipe.texto" :key="paragrafo">{{ paragrafo }}</p>
       </div>

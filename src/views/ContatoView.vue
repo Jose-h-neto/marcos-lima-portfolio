@@ -61,7 +61,10 @@ async function enviar() {
   <section class="relative py-esp-6 md:py-esp-7">
     <MeiaLua lado="esquerda" class="top-esp-6" />
     <div class="container-site grid gap-esp-6 md:grid-cols-2">
-      <div v-revelar class="grid content-start justify-items-start gap-esp-4 md:pr-esp-6">
+      <div
+        v-revelar
+        class="centro-no-celular grid content-start gap-esp-4 md:justify-items-start md:pr-esp-6"
+      >
         <h1 class="text-h3">Contato</h1>
         <p class="font-display text-h1 text-acento">Vamos conversar?</p>
         <p class="text-balance">
@@ -105,7 +108,7 @@ async function enviar() {
           required
           :erro="erros.mensagem"
         />
-        <div class="grid justify-items-start gap-esp-3">
+        <div class="centro-no-celular grid gap-esp-3 md:justify-items-start">
           <BaseButton solido :disabled="!pronto">{{
             site.email ? 'Enviar por e-mail' : 'Enviar pelo WhatsApp'
           }}</BaseButton>

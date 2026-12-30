@@ -24,7 +24,7 @@ import { retrato, sobre } from '@/content/home'
           class="relative w-full"
         />
       </div>
-      <div class="grid justify-items-start gap-esp-4">
+      <div class="centro-no-celular grid gap-esp-4 md:justify-items-start">
         <h2>Sobre</h2>
         <p>{{ sobre }}</p>
         <BaseButton para="/sobre">Ler mais</BaseButton>

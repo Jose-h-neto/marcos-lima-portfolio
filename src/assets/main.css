@@ -7,7 +7,18 @@
 @import './tokens.css';
 @import './botoes.css';
 
-@custom-variant escuro (&:where([data-theme='escuro'], [data-theme='escuro'] *));
+/* No celular, o que está em `sobre-foto` usa as cores do escuro nos dois temas (ver tokens.css). */
+@custom-variant escuro {
+  &:where([data-theme='escuro'], [data-theme='escuro'] *) {
+    @slot;
+  }
+
+  @media (max-width: 760px) {
+    &:where(.sobre-foto *) {
+      @slot;
+    }
+  }
+}
 
 @layer base {
   html {
@@ -48,7 +59,7 @@
   }
 
   body {
-    @apply granulado bg-fundo font-sans text-corpo text-texto;
+    @apply bg-fundo font-sans text-corpo text-texto;
     font-variant-numeric: lining-nums;
   }
 
@@ -109,10 +120,16 @@
   margin-inline: auto;
 }
 
-/* Textura do fundo da página. Quem cobre o fundo (navbar, menu, modal) repete, para não destoar. */
-@utility granulado {
-  background-image: var(--grao);
-  background-size: 128px;
+/* Centraliza o texto só no celular, junto com o traço dos títulos. */
+@utility centro-no-celular {
+  @media (max-width: 760px) {
+    justify-items: center;
+    text-align: center;
+
+    & h2::after {
+      margin-inline: auto;
+    }
+  }
 }
 
 /* Foco sobre foto: claro e escuro juntos, para aparecer em qualquer imagem. */

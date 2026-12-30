@@ -113,7 +113,7 @@ defineExpose({ abrir, fechar, andar })
     ref="camada"
     data-cursor="reduzir"
     class="camada"
-    :class="{ ativa: foto, 'ampliada granulado': ampliada }"
+    :class="{ ativa: foto, ampliada }"
     @pointerdown="aoApertar"
     @pointermove="aoMover"
     @pointercancel="arrasto = undefined"
