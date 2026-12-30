@@ -67,6 +67,21 @@
     @apply text-h2;
   }
 
+  /* Traço curto sob o título da seção, no mesmo alinhamento do texto. */
+  h2::after {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    margin-top: var(--spacing-esp-2);
+    background: var(--acento);
+  }
+
+  .text-center h2::after,
+  h2.text-center::after {
+    margin-inline: auto;
+  }
+
   h3 {
     @apply text-h3;
     letter-spacing: 0.14em;
