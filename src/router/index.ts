@@ -30,6 +30,10 @@ export const opcoesDoRouter: RouterOptions = {
       component: () => import('@/views/ContatoView.vue'),
     },
     {
+      path: '/privacidade',
+      component: () => import('@/views/PrivacidadeView.vue'),
+    },
+    {
       path: '/:resto(.*)*',
       component: emConstrucao,
       props: { titulo: 'Não encontrada', texto: 'Esta página não existe.' },

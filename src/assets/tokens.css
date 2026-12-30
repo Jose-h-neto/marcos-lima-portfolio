@@ -16,7 +16,7 @@
   --acento-hover: #2b1d16;
   --destaque: #bb3239; /* Batom: só no item ativo/hover do menu */
   --erro: #9b2226;
-  --foco: #a9816b;
+  --foco: #8a6450; /* Argila escurecida: o contorno precisa de 3:1 também sobre Osso e grão */
   --degrade: color-mix(
     in oklab,
     var(--linha) 85%,
@@ -45,6 +45,7 @@
   --degrade: color-mix(in oklab, var(--linha) 55%, var(--fundo));
   --grao: url('./grao-escuro.png');
   --cortina: #2b1d16;
+  --foco: #a9816b;
   --whatsapp: #b5dfc3;
   --instagram: #f0bfd3;
 }

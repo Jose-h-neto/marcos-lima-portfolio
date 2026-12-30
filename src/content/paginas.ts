@@ -33,6 +33,13 @@ export const paginas: Pagina[] = [
     descricao:
       'Fale com Marcos Lima pelo WhatsApp ou pelo Instagram. Atendimento no Salão Clip, em Belo Horizonte.',
   },
+  {
+    rota: '/privacidade',
+    nome: 'Privacidade',
+    titulo: 'Privacidade e acessibilidade · Marcos Lima',
+    descricao:
+      'Quais dados este site usa, para onde eles vão, quais são os seus direitos e o que foi feito pela acessibilidade.',
+  },
 ]
 
 export const naoEncontrada = {

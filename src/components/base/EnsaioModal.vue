@@ -183,7 +183,7 @@ defineExpose({ abrir })
 <template>
   <dialog
     ref="dialogo"
-    aria-label="Ensaio"
+    aria-label="Fotos do ensaio"
     class="m-0 h-dvh max-h-none w-screen granulado max-w-none bg-fundo text-texto backdrop:bg-transparent"
     @close="aoFechar"
     @cancel.prevent="voltar"
@@ -210,7 +210,14 @@ defineExpose({ abrir })
       </div>
 
       <div class="palco relative min-h-0 flex-1">
-        <div ref="trilha" class="trilha size-full" tabindex="-1" @scroll="aoRolar">
+        <div
+          ref="trilha"
+          class="trilha size-full"
+          tabindex="0"
+          role="group"
+          aria-label="Foto em destaque. As setas do teclado trocam a foto"
+          @scroll="aoRolar"
+        >
           <img
             v-for="(foto, i) in fotos"
             :key="foto.src"
@@ -218,6 +225,7 @@ defineExpose({ abrir })
             :srcset="foto.srcset"
             sizes="(max-width: 760px) 84vw, 70vw"
             :alt="foto.alt"
+            :aria-hidden="i !== atual"
             :style="{ '--p': foto.largura / foto.altura }"
             :class="{ apagada: i !== atual }"
             :data-cursor="i === atual ? 'ampliar' : 'clique'"
@@ -226,6 +234,11 @@ defineExpose({ abrir })
         </div>
         <LupaFoto ref="lupa" v-model="ampliada" />
       </div>
+
+      <!-- Conta ao leitor de tela qual foto entrou. No passeio automático fica quieto. -->
+      <p class="sr-only" :aria-live="tocando ? 'off' : 'polite'">
+        Foto {{ atual + 1 }} de {{ fotos.length }}: {{ fotos[atual]?.alt }}
+      </p>
 
       <div class="flex items-end justify-center gap-esp-2 px-esp-4">
         <button
@@ -291,6 +304,11 @@ defineExpose({ abrir })
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   scrollbar-width: none;
+}
+
+/* Por dentro, senão sai da tela. */
+.trilha:focus-visible {
+  outline-offset: -2px;
 }
 
 /* A foto inteira, sem corte, sempre deixando a vizinha aparecer. */

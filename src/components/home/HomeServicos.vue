@@ -30,7 +30,7 @@ import { servicos } from '@/content/servicos'
               </span>
               <span class="no" aria-hidden="true" />
               <div class="texto grid gap-esp-1 md:gap-esp-2">
-                <span class="rotulo text-texto-fraco">{{ String(i + 1).padStart(2, '0') }}</span>
+                <span class="rotulo text-texto-suave">{{ String(i + 1).padStart(2, '0') }}</span>
                 <h3 class="nome">{{ servico.nome }}</h3>
                 <p>{{ servico.frase }}</p>
               </div>
@@ -171,7 +171,7 @@ import { servicos } from '@/content/servicos'
 
 @keyframes acender {
   from {
-    opacity: 0.35;
+    opacity: 0.65; /* abaixo disso o texto apagado perde o contraste mínimo */
   }
   50%,
   to {

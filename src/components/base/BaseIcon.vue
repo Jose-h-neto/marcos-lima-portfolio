@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import seta from '@/assets/icones/arrow-right.svg?raw'
 import abrir from '@/assets/icones/caret-down.svg?raw'
+import acessibilidade from '@/assets/icones/person-simple-circle.svg?raw'
 import agenda from '@/assets/icones/calendar-blank.svg?raw'
 import email from '@/assets/icones/envelope-simple.svg?raw'
 import ampliar from '@/assets/icones/magnifying-glass-plus.svg?raw'
@@ -18,6 +19,7 @@ import whatsapp from '@/assets/icones/whatsapp-logo.svg?raw'
 // Phosphor Light inline (a estrela é a cheia), para herdar a cor do texto. Sempre decorativo: o rótulo fica no link.
 const icones = {
   abrir,
+  acessibilidade,
   agenda,
   ampliar,
   reduzir,

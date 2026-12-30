@@ -75,7 +75,7 @@ onMounted(() => {
       <!-- Cada lateral da foto é clicável de cima a baixo; a seta só mostra onde. -->
       <button
         type="button"
-        class="lateral left-0 justify-start"
+        class="lateral foco-na-foto left-0 justify-start"
         aria-label="Foto anterior"
         @click="mudar(-1)"
       >
@@ -83,22 +83,23 @@ onMounted(() => {
       </button>
       <button
         type="button"
-        class="lateral right-0 justify-end"
+        class="lateral foco-na-foto right-0 justify-end"
         aria-label="Próxima foto"
         @click="mudar(1)"
       >
         <span class="seta"><BaseIcon nome="seta" /></span>
       </button>
 
-      <!-- Um fio por foto. O da foto atual se preenche e, quando termina, entra a próxima. -->
+      <!-- Um fio por foto. O da foto atual se preenche e, quando termina, entra a próxima.
+           A folga da direita livra o botão da barra fixa de contato. -->
       <div
-        class="controles absolute inset-x-0 bottom-0 flex items-center gap-esp-2 px-esp-4 pt-esp-7 pb-esp-2"
+        class="controles absolute inset-x-0 bottom-0 flex items-center gap-esp-2 px-esp-4 pt-esp-7 pb-esp-2 md:pr-18"
       >
         <button
           v-for="(slide, i) in hero.slides"
           :key="slide.foto.src"
           type="button"
-          class="flex h-11 flex-1 cursor-pointer items-center"
+          class="foco-na-foto relative flex h-11 flex-1 cursor-pointer items-center"
           :aria-label="`Foto ${i + 1} de ${hero.slides.length}`"
           :aria-current="i === atual"
           @click="atual = i"
@@ -114,7 +115,7 @@ onMounted(() => {
         </button>
         <button
           type="button"
-          class="aperta -mr-esp-2 grid size-11 flex-none cursor-pointer place-items-center"
+          class="aperta foco-na-foto relative -mr-esp-2 grid size-11 flex-none cursor-pointer place-items-center"
           :aria-label="tocando ? 'Pausar as fotos' : 'Passar as fotos'"
           @click="tocando = !tocando"
         >
@@ -265,10 +266,6 @@ onMounted(() => {
   .seta {
     transition: none;
   }
-}
-
-.lateral:focus-visible {
-  outline-offset: -4px;
 }
 
 /* No desktop, a seta da direita se afasta da barra fixa de WhatsApp e Instagram. */

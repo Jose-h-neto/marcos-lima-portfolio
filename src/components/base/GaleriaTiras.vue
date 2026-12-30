@@ -31,7 +31,7 @@ function aoEntrar(evento: PointerEvent, i: number) {
     >
       <button
         type="button"
-        class="block size-full cursor-pointer"
+        class="foco-na-foto relative block size-full cursor-pointer"
         :aria-expanded="i === escolhida"
         @click="aoClicar(i)"
       >
@@ -72,10 +72,6 @@ li {
 
 li.aberta {
   flex-grow: 3.6;
-}
-
-li > button:first-child:focus-visible {
-  outline-offset: -4px;
 }
 
 /* O botão espera a tira terminar de abrir: uma coisa se move por vez. */

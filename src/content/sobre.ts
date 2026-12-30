@@ -14,10 +14,7 @@ export const paginaSobre = {
       'Primeiro vêm a cadeira, o espelho e uma boa conversa. É ali que a maquiagem vai encontrando o seu rosto.',
       'Depois chegam a luz, o cabelo, a roupa e o olhar de quem fotografa. Cada pessoa põe um pouco de si, e a beleza aparece inteira.',
     ],
-    fotos: [
-      { ...foto('noiva-lirios', 2), alt: 'Batom sendo aplicado com pincel na noiva' },
-      { ...foto('noiva-lirios', 6), alt: 'Detalhe do pincel de batom perto da boca da noiva' },
-    ],
+    fotos: [foto('noiva-lirios', 2), foto('noiva-lirios', 6)],
   },
   trabalho: {
     titulo: 'Do seu jeito',

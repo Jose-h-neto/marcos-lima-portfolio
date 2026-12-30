@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { nextTick, reactive, ref } from 'vue'
+import { nextTick, onMounted, reactive, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import BaseButton from '@/components/base/BaseButton.vue'
 import CampoData from '@/components/base/CampoData.vue'
 import CampoForm from '@/components/base/CampoForm.vue'
@@ -10,6 +11,9 @@ import { site } from '@/content/site'
 const dados = reactive({ nome: '', assunto: '', data: '', mensagem: '' })
 const erros = reactive({ nome: '', mensagem: '' })
 const aberto = ref(false)
+// Antes de o JavaScript assumir, o navegador enviaria os dados no endereço da página.
+const pronto = ref(false)
+onMounted(() => (pronto.value = true))
 const formulario = ref<HTMLFormElement>()
 // Nem todo contato é de cliente: fotógrafos, marcas e colegas também escrevem.
 const opcoes = [
@@ -102,9 +106,19 @@ async function enviar() {
           :erro="erros.mensagem"
         />
         <div class="grid justify-items-start gap-esp-3">
-          <BaseButton solido>{{
+          <BaseButton solido :disabled="!pronto">{{
             site.email ? 'Enviar por e-mail' : 'Enviar pelo WhatsApp'
           }}</BaseButton>
+          <p class="text-pequeno text-texto-fraco">
+            Uso o que você escrever só para responder ao seu contato. Veja a
+            <RouterLink to="/privacidade" class="whitespace-nowrap underline underline-offset-4"
+              >política de privacidade</RouterLink
+            >.
+          </p>
+          <noscript class="text-pequeno">
+            O formulário precisa de JavaScript. Sem ele, me chame no WhatsApp:
+            {{ site.whatsapp.rotulo }}.
+          </noscript>
           <p role="status" class="text-pequeno text-texto-fraco">
             <template v-if="aberto && site.email">
               A mensagem está pronta no seu app de e-mail, é só enviar. Se ele não abriu, escreva

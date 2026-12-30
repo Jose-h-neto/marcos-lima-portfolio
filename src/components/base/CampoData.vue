@@ -62,7 +62,9 @@ function irPara(d: Date) {
 }
 
 function mudarMes(passo: number) {
-  irPara(new Date(dia.value.getFullYear(), dia.value.getMonth() + passo, 1))
+  const [ano, m] = [dia.value.getFullYear(), dia.value.getMonth() + passo]
+  // Mantém o dia; de 31 para um mês mais curto, fica no último.
+  irPara(new Date(ano, m, Math.min(dia.value.getDate(), new Date(ano, m + 1, 0).getDate())))
 }
 
 function escolher(d: Date) {
@@ -72,6 +74,12 @@ function escolher(d: Date) {
 
 const PASSOS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }
 function aoTeclar(evento: KeyboardEvent) {
+  if (evento.key === 'PageUp' || evento.key === 'PageDown') {
+    evento.preventDefault()
+    mudarMes(evento.key === 'PageUp' ? -1 : 1)
+    focarDia()
+    return
+  }
   const passo = PASSOS[evento.key]
   if (!passo) return
   evento.preventDefault()
@@ -108,6 +116,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', aoClicarFora))
       type="button"
       class="abre absolute right-0 bottom-0 h-12 w-11 cursor-pointer place-items-center justify-end"
       aria-label="Abrir calendário"
+      aria-haspopup="dialog"
       :aria-expanded="aberto"
       @click="alternar"
     >

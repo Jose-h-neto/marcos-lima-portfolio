@@ -1,5 +1,5 @@
 // Escreve sitemap.xml, robots.txt e llms.txt no fim do build, a partir dos dados do site.
-import { rm, writeFile } from 'node:fs/promises'
+import { readFile, rm, writeFile } from 'node:fs/promises'
 import { paginas } from '../src/content/paginas'
 import { enderecoDe, publicacao } from '../src/content/publicacao'
 import { servicos } from '../src/content/servicos'
@@ -42,6 +42,13 @@ export async function escreverArquivosPublicos(pasta = 'dist') {
     // Mapa interno do build; não é para publicar.
     rm(`${pasta}/.vite`, { recursive: true, force: true }),
   ])
+  const faltando = (await readFile(`${pasta}/privacidade.html`, 'utf8')).match(
+    /\[PREENCHER:[^\]]*\]/g,
+  )
+  if (faltando)
+    console.warn(
+      `\nPRIVACIDADE INCOMPLETA: preencher em src/content/legal.ts antes de publicar:\n${faltando.join('\n')}\n`,
+    )
   if (publicacao.provisorio)
     console.warn(
       '\nENDEREÇO PROVISÓRIO: todas as páginas saíram com noindex. No lançamento, ajustar src/content/publicacao.ts.\n',

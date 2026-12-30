@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import BaseIcon from '@/components/base/BaseIcon.vue'
 import { site } from '@/content/site'
+
+const ano = new Date().getFullYear()
 </script>
 
 <template>
@@ -47,6 +50,31 @@ import { site } from '@/content/site'
           }}</span></a
         >
       </div>
+    </div>
+
+    <div
+      class="container-site mt-esp-6 flex flex-wrap items-center justify-center gap-x-esp-4 text-center text-pequeno text-texto-fraco md:justify-between"
+    >
+      <!-- O ano vem do build; se ele virar depois, o navegador corrige. -->
+      <p class="texto-centrado my-esp-2" data-allow-mismatch="text">
+        © {{ ano }} {{ site.nome }}. Fotos protegidas por direitos autorais.
+      </p>
+      <nav aria-label="Informações do site" class="flex gap-esp-4">
+        <RouterLink
+          to="/privacidade"
+          aria-current-value="false"
+          class="inline-flex min-h-11 items-center"
+          ><span class="texto-centrado traco">Privacidade</span></RouterLink
+        >
+        <RouterLink
+          to="/privacidade#acessibilidade"
+          aria-current-value="false"
+          class="inline-flex min-h-11 items-center gap-esp-1"
+          ><BaseIcon nome="acessibilidade" class="size-5" /><span class="texto-centrado traco"
+            >Acessibilidade</span
+          ></RouterLink
+        >
+      </nav>
     </div>
   </footer>
 </template>

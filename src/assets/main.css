@@ -91,6 +91,17 @@
     outline: 2px solid var(--foco);
     outline-offset: 3px;
   }
+
+  /* Só recebem o foco para o leitor de tela continuar dali; não são controles. */
+  main:focus-visible,
+  section:focus-visible {
+    outline: none;
+  }
+
+  /* O item em foco nunca para embaixo da navbar nem da barra de contato do celular. */
+  html {
+    scroll-padding-block: 5rem 5.5rem;
+  }
 }
 
 @utility container-site {
@@ -102,6 +113,39 @@
 @utility granulado {
   background-image: var(--grao);
   background-size: 128px;
+}
+
+/* Foco sobre foto: claro e escuro juntos, para aparecer em qualquer imagem. */
+@utility foco-na-foto {
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow:
+      inset 0 0 0 2px #15100d,
+      inset 0 0 0 5px #f0e9e2;
+    pointer-events: none;
+  }
+}
+
+/* Primeiro item do Tab: só aparece com o foco. */
+@utility pular {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 16px 20px;
+  color: var(--fundo);
+  background: var(--texto);
+
+  &:not(:focus) {
+    clip-path: inset(50%);
+    pointer-events: none;
+  }
 }
 
 @utility rotulo {
