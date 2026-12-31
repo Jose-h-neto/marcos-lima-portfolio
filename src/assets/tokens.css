@@ -63,6 +63,12 @@
   color: var(--texto);
 }
 
+/* O botão cheio sobre a foto é Areia e se preenche de Osso, a pedido do Joseph. */
+.sobre-foto .cheio {
+  --acento: #d9c9b8;
+  --acento-hover: #f0e9e2;
+}
+
 /* Cores que mudam com o tema: a utility aponta para a variável semântica. */
 @theme inline {
   --color-*: initial;
