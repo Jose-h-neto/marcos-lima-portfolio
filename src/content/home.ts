@@ -1,4 +1,5 @@
 import { foto, type Foto, type NomeEnsaio } from './ensaios'
+import { publicacao } from './publicacao'
 import type { NomeServico } from './servicos'
 
 // `foco` é o ponto da foto que não pode ser cortado (object-position).
@@ -68,5 +69,21 @@ export interface Depoimento {
   foco: string
 }
 
-// Só depoimentos reais e com autorização. Enquanto a lista estiver vazia, a seção não aparece.
-export const depoimentos: Depoimento[] = []
+// Só depoimentos reais e com autorização.
+const reais: Depoimento[] = []
+
+// Exemplos para o Marcos ver a seção. As pessoas das fotos não deram estes depoimentos.
+const exemplos: Depoimento[] = [
+  { foto: foto('casaco-pelucia', 1), zoom: 1.75, foco: '48% 31%' },
+  { foto: foto('delineado-jardim', 1), zoom: 1.3, foco: '14% 43%' },
+  { foto: foto('ondas-fundo-marrom', 1), zoom: 1.75, foco: '50% 19%' },
+].map((exemplo, i) => ({
+  ...exemplo,
+  id: i + 1,
+  nota: 5,
+  frase: 'Depoimento de exemplo. Aqui entra uma frase curta.',
+  autoria: `Nome ${i + 1}, tipo de serviço`,
+}))
+
+// Os exemplos só aparecem no endereço provisório. No lançamento, sem depoimentos reais, a seção some.
+export const depoimentos = reais.length || !publicacao.provisorio ? reais : exemplos

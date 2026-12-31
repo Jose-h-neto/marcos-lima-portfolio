@@ -48,7 +48,7 @@
   }
 
   body {
-    @apply bg-fundo font-sans text-corpo font-extralight text-texto;
+    @apply granulado bg-fundo font-sans text-corpo font-extralight text-texto;
     font-variant-numeric: lining-nums;
   }
 
@@ -114,6 +114,12 @@
 @utility container-site {
   width: min(1240px, 100% - 48px);
   margin-inline: auto;
+}
+
+/* Textura bem leve do fundo. Quem cobre a página inteira (menu, modal, lupa) repete, para não destoar. */
+@utility granulado {
+  background-image: var(--grao);
+  background-size: 128px;
 }
 
 /* Respiro único entre as seções: o mesmo em todas, para a página ler como uma coisa só. */

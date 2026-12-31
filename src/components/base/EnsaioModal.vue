@@ -184,7 +184,7 @@ defineExpose({ abrir })
   <dialog
     ref="dialogo"
     aria-label="Fotos do ensaio"
-    class="m-0 h-dvh max-h-none w-screen max-w-none bg-fundo text-texto backdrop:bg-transparent"
+    class="granulado m-0 h-dvh max-h-none w-screen max-w-none bg-fundo text-texto backdrop:bg-transparent"
     @close="aoFechar"
     @cancel.prevent="voltar"
     @keydown.esc.prevent="voltar"

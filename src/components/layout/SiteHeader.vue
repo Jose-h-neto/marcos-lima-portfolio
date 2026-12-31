@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
   <header
     class="barra fixed inset-x-0 top-0 z-20"
     :class="[
-      menuAberto ? 'bg-fundo' : 'bg-fundo/50 backdrop-blur-xl escuro:bg-fundo/60',
+      menuAberto ? 'granulado bg-fundo' : 'bg-fundo/50 backdrop-blur-xl escuro:bg-fundo/60',
       { 'sobre-foto': sobreFoto, compacta: compacto },
     ]"
   >

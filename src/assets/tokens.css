@@ -22,6 +22,7 @@
     var(--linha) 85%,
     var(--fundo)
   ); /* ponta quente dos semicírculos (MeiaLua) */
+  --grao: url('./grao-claro.webp');
   --cortina: #15100d; /* tela escura da intro */
   /* Só no ícone do WhatsApp. Verde escurecido para ter contraste sobre Papel e Osso. */
   --whatsapp: #0f8043;
@@ -41,6 +42,7 @@
   --destaque: #e05a60;
   --erro: #f08a8e;
   --degrade: color-mix(in oklab, var(--linha) 55%, var(--fundo));
+  --grao: url('./grao-escuro.webp');
   --cortina: #2b1d16;
   --foco: #a9816b;
   --whatsapp: #b5dfc3;
