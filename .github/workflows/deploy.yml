@@ -16,10 +16,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  publicar:
-    environment:
-      name: github-pages
-      url: ${{ steps.pages.outputs.page_url }}
+  montar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -33,5 +30,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
+
+  # Em etapa separada: junto com a montagem, às vezes o arquivo ainda não estava disponível.
+  publicar:
+    needs: montar
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - id: pages
         uses: actions/deploy-pages@v5
