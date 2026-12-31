@@ -35,17 +35,19 @@ onMounted(() => {
 
     <div class="texto sobre-foto flex flex-col gap-esp-3 md:gap-esp-4">
       <p class="frase">
-        <span class="beleza block font-display font-extralight text-acento">{{
-          hero.frase.destaque
-        }}</span>
+        <span class="beleza block font-display text-acento">{{ hero.frase.destaque }}</span>
         {{ ' ' }}
         <span class="apoio block font-sans font-extralight text-texto-fraco">{{
           hero.frase.apoio
         }}</span>
       </p>
       <div class="botoes flex flex-wrap items-center gap-x-esp-5 gap-y-esp-2 md:mt-esp-3">
-        <BaseButton :href="linkWhatsapp(mensagens.horario)" solido> Chamar no WhatsApp </BaseButton>
-        <BaseButton para="/portfolio">Ver portfólio</BaseButton>
+        <!-- No celular, o WhatsApp já está no canto da tela: o portfólio é a ação principal. -->
+        <BaseButton para="/portfolio" solido class="md:hidden">Ver portfólio</BaseButton>
+        <BaseButton :href="linkWhatsapp(mensagens.horario)" solido class="max-md:hidden">
+          Chamar no WhatsApp
+        </BaseButton>
+        <BaseButton para="/portfolio" class="max-md:hidden">Ver portfólio</BaseButton>
       </div>
     </div>
 
@@ -217,6 +219,22 @@ onMounted(() => {
   }
 }
 
+/* No celular há um botão só, e o fio das fotos divide a linha com o botão de WhatsApp do canto. */
+@media (max-width: 760px) {
+  .hero {
+    --base: calc(var(--margem-baixo) + 9.75rem);
+  }
+
+  .texto {
+    padding-bottom: calc(var(--margem-baixo) + 4.75rem);
+  }
+
+  .controles {
+    padding-right: 5rem;
+    padding-bottom: 18px;
+  }
+}
+
 /* No tablet, a barra de contato fica na lateral. */
 @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
   .frase {
@@ -239,7 +257,7 @@ onMounted(() => {
   }
 
   .hero {
-    --base: calc(var(--margem-baixo) + 7rem);
+    --base: calc(var(--margem-baixo) + 7.5rem);
   }
 
   .botoes {

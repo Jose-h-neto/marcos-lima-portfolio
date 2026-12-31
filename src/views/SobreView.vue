@@ -12,7 +12,7 @@ import { paginaSobre as sobre } from '@/content/sobre'
     <div class="container-site grid items-center gap-esp-6 md:grid-cols-2">
       <div v-revelar class="centro-no-celular grid gap-esp-4 md:pr-esp-6">
         <h1 class="text-h3">Sobre</h1>
-        <p class="frase font-display font-extralight tracking-[0.08em] text-acento uppercase">
+        <p class="frase font-display tracking-[0.08em] text-acento uppercase">
           {{ sobre.frase }}
         </p>
         <p v-for="paragrafo in sobre.apresentacao" :key="paragrafo">{{ paragrafo }}</p>

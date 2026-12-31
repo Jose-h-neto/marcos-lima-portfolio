@@ -97,8 +97,8 @@
   --breakpoint-md: 761px; /* o menu do design system vira botão até 760px */
   --breakpoint-lg: 1024px;
 
-  /* Títulos na Josefin em peso fino, para acompanhar a logo. A Tenor Sans só tem um peso. */
-  --font-display: 'Josefin Sans', Futura, sans-serif;
+  /* Títulos em Italiana, que só existe no peso 400 (ver `font-display` em main.css). */
+  --font-display: 'Italiana', Didot, serif;
   --font-sans: 'Josefin Sans', Futura, 'Century Gothic', sans-serif;
 
   --text-display: clamp(2.75rem, 7vw, 5rem);

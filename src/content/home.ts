@@ -13,12 +13,13 @@ export const hero = {
   ],
 }
 
-export const trabalhos: { ensaio: NomeEnsaio; capa: number }[] = [
-  { ensaio: 'casaco-pelucia', capa: 1 },
-  { ensaio: 'noiva-lirios', capa: 1 },
-  { ensaio: 'ondas-vestido-preto', capa: 1 },
-  { ensaio: 'sombra-verde-dupla', capa: 3 },
-  { ensaio: 'vestido-paete', capa: 1 },
+// `olhos` é a altura dos olhos na foto (0 = topo, 1 = base): no celular, cada tira fechada mostra o olhar.
+export const trabalhos: { ensaio: NomeEnsaio; capa: number; olhos: number }[] = [
+  { ensaio: 'casaco-pelucia', capa: 1, olhos: 0.28 },
+  { ensaio: 'noiva-lirios', capa: 1, olhos: 0.33 },
+  { ensaio: 'ondas-vestido-preto', capa: 1, olhos: 0.34 },
+  { ensaio: 'sombra-verde-dupla', capa: 3, olhos: 0.47 },
+  { ensaio: 'vestido-paete', capa: 1, olhos: 0.34 },
 ]
 
 export const selecaoInstagram = [

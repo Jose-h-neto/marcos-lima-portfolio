@@ -9,7 +9,7 @@ import { foto } from '@/content/ensaios'
 import { trabalhos } from '@/content/home'
 
 const modal = ref<InstanceType<typeof EnsaioModal>>()
-const capas = trabalhos.map(({ ensaio, capa }) => foto(ensaio, capa))
+const capas = trabalhos.map(({ ensaio, capa, olhos }) => ({ ...foto(ensaio, capa), olhos }))
 
 function abrir(i: number) {
   const trabalho = trabalhos[i]

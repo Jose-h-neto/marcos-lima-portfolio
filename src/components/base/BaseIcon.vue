@@ -21,7 +21,8 @@ import sol from '@/assets/icones/sun.svg?raw'
 import tocar from '@/assets/icones/play.svg?raw'
 import whatsapp from '@/assets/icones/whatsapp-logo.svg?raw'
 
-// Phosphor Light inline (a estrela é a cheia), para herdar a cor do texto. Sempre decorativo: o rótulo fica no link.
+// Phosphor Light inline (a estrela é a cheia), para herdar a cor do texto. O secador é da Hugeicons (MIT),
+// com o traço afinado para 1.125, o mesmo da Phosphor Light. Sempre decorativo: o rótulo fica no link.
 const icones = {
   abrir,
   acessibilidade,

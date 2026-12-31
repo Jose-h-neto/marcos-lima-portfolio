@@ -16,8 +16,8 @@
     "fotos": "node scripts/otimizar-fotos.mjs"
   },
   "dependencies": {
+    "@fontsource/italiana": "^6.0.0",
     "@fontsource/josefin-sans": "^6.0.2",
-    "@fontsource/tenor-sans": "^6.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "@unhead/vue": "^2.1.19",
     "tailwindcss": "^4.3.5",

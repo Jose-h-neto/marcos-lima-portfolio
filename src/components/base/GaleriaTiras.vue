@@ -5,7 +5,7 @@ import BaseIcon from './BaseIcon.vue'
 
 // Galeria do design system: as tiras cedem espaço à escolhida (hover, toque ou teclado).
 // Na tira aberta aparece "Ver ensaio"; clicar de novo na foto faz o mesmo.
-const props = defineProps<{ fotos: Foto[] }>()
+const props = defineProps<{ fotos: (Foto & { olhos: number })[] }>()
 const emit = defineEmits<{ abrir: [indice: number] }>()
 
 const escolhida = ref(0)
@@ -31,7 +31,7 @@ function aoEntrar(evento: PointerEvent, i: number) {
     >
       <button
         type="button"
-        class="foco-na-foto relative block size-full cursor-pointer"
+        class="tira foco-na-foto relative block size-full cursor-pointer"
         :aria-expanded="i === escolhida"
         @click="aoClicar(i)"
       >
@@ -41,6 +41,7 @@ function aoEntrar(evento: PointerEvent, i: number) {
           sizes="(max-width: 760px) 100vw, 60vw"
           :alt="foto.alt"
           loading="lazy"
+          :style="{ '--olhos': foto.olhos, '--p': foto.largura / foto.altura }"
           class="size-full object-cover object-[50%_25%]"
         />
       </button>
@@ -92,6 +93,16 @@ li.aberta {
 @media (max-width: 760px) {
   .tiras {
     flex-direction: column;
+  }
+
+  .tira {
+    container-type: size;
+  }
+
+  /* Os olhos no meio da tira, aberta ou fechada, sem deixar sobra em cima nem embaixo. */
+  .tira img {
+    --altura: max(100cqw / var(--p), 100cqh);
+    object-position: 50% clamp(100cqh - var(--altura), 50cqh - var(--olhos) * var(--altura), 0px);
   }
 }
 

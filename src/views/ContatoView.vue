@@ -66,9 +66,7 @@ async function enviar() {
         class="centro-no-celular grid content-start gap-esp-4 md:justify-items-start md:pr-esp-6"
       >
         <h1 class="text-h3">Contato</h1>
-        <p class="font-display text-h2 font-extralight tracking-[0.08em] text-acento uppercase">
-          Vamos conversar?
-        </p>
+        <p class="font-display text-h2 tracking-[0.08em] text-acento uppercase">Vamos conversar?</p>
         <p class="text-balance">
           Escreva para marcar um horário, propor um trabalho ou tirar uma dúvida.
         </p>

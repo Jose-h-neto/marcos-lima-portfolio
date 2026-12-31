@@ -16,7 +16,7 @@ Vue 3 + Vite + TypeScript, criado com create-vue. Recomendado: Router, ESLint, P
 - Assets: logos e fotos em `docs/design-system/assets-originais/`; ícones em `docs/design-system/icones/`. Copie para `src/assets` ou `public` só o que for usar.
 
 ## Regras de estilo (resumo; detalhes no design system)
-- Josefin Sans em tudo, em pesos finos: 200 nos títulos (em maiúsculas) e no corpo (mín. 16px), 300 em rótulos, botões e textos pequenos. A Tenor Sans do design system saiu porque era grossa ao lado da logo. Hospedar as fontes localmente na publicação.
+- Títulos em Italiana (só peso 400, `font-synthesis: none`), em maiúsculas. Corpo em Josefin Sans fina: 200 no corpo (mín. 16px), 300 em rótulos, botões e textos pequenos. A Tenor Sans do design system saiu. Hospedar as fontes localmente na publicação.
 - Cantos retos (raio 0). Sem caixa de foco nos campos. Uma coisa se move por vez; easing `cubic-bezier(.7,0,.15,1)`.
 - Batom só na logo e no item ativo do menu. Ícones Phosphor Light, `currentColor`, nunca em Batom.
 - Tema claro e escuro via tokens semânticos. Logo Tinta no claro, Osso no escuro.

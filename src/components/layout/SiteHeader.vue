@@ -3,12 +3,10 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import LogoMarca from '@/components/base/LogoMarca.vue'
 import BaseIcon from '@/components/base/BaseIcon.vue'
-import { useConversa } from '@/composables/conversa'
 import TemaToggle from './TemaToggle.vue'
 import { menu, site } from '@/content/site'
 
 // Ao rolar, a barra encolhe e a logo vira o monograma ML.
-const conversa = useConversa()
 const compacto = ref(false)
 // Na home, enquanto a foto da abertura está atrás da barra.
 const naAbertura = ref(true)
@@ -85,13 +83,13 @@ onBeforeUnmount(() => {
       <RouterLink
         to="/"
         :aria-label="`${site.nome}, início`"
-        class="relative flex h-12 w-40 items-center max-[350px]:w-34 md:h-15 md:w-54"
+        class="relative flex h-12 w-33 items-center max-[350px]:w-26 md:h-15 md:w-54"
       >
         <LogoMarca
           :versao="naHome ? 'beauty' : 'sem-beauty'"
           class="transition-opacity duration-300 motion-reduce:transition-none"
           :class="[
-            naHome ? 'h-11 max-[350px]:h-9 md:h-15' : 'h-9 max-[350px]:h-8 md:h-13',
+            naHome ? 'h-9 max-[350px]:h-7 md:h-15' : 'h-7.5 max-[350px]:h-6 md:h-13',
             { 'opacity-0': compacto },
           ]"
         />
@@ -102,7 +100,7 @@ onBeforeUnmount(() => {
         />
       </RouterLink>
 
-      <div class="flex items-center gap-esp-3 max-[350px]:gap-esp-2 md:gap-esp-5">
+      <div class="flex items-center gap-esp-2 md:gap-esp-5">
         <ul class="hidden gap-esp-5 lg:flex">
           <li v-for="item in menu" :key="item.rota">
             <RouterLink :to="item.rota" :aria-current-value="atual(item.rota)" class="link-menu"
@@ -111,27 +109,18 @@ onBeforeUnmount(() => {
           </li>
         </ul>
 
-        <!-- No celular, contato sempre à mão sem ocupar a tela. O tema vai para dentro do menu. -->
-        <div class="flex md:hidden">
-          <a
-            :href="conversa"
-            target="_blank"
-            rel="noopener"
-            aria-label="WhatsApp"
-            class="aperta grid h-11 w-10 place-items-center max-[350px]:w-9"
-            ><BaseIcon nome="whatsapp" class="size-5.5 text-whatsapp"
-          /></a>
+        <div class="flex">
+          <!-- No celular, o WhatsApp fica no canto da tela (ContatoFixo). -->
           <a
             :href="site.instagram.url"
             target="_blank"
             rel="noopener"
             aria-label="Instagram"
-            class="aperta grid h-11 w-10 place-items-center max-[350px]:w-9"
+            class="aperta grid h-11 w-9 place-items-center max-[350px]:w-8 md:hidden"
             ><BaseIcon nome="instagram" class="size-5.5 text-instagram"
           /></a>
+          <TemaToggle class="max-md:w-9 max-[350px]:w-8 max-md:[&_.icone]:size-5.5" />
         </div>
-
-        <TemaToggle class="max-md:hidden" />
 
         <details
           ref="detalhes"
@@ -154,7 +143,6 @@ onBeforeUnmount(() => {
                 <span class="texto-centrado">{{ item.nome }}</span>
               </RouterLink>
             </li>
-            <li class="flex justify-center md:hidden"><TemaToggle /></li>
           </ul>
         </details>
       </div>

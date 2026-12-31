@@ -1,3 +1,4 @@
+@import '@fontsource/italiana/latin-400.css';
 @import '@fontsource/josefin-sans/latin-200.css';
 @import '@fontsource/josefin-sans/latin-300.css';
 /* Procura classes só em src/, para não ler os HTML de docs/. */
@@ -54,8 +55,9 @@
   h1,
   h2,
   h3 {
-    @apply font-display font-extralight uppercase;
+    @apply font-display uppercase;
     letter-spacing: 0.12em;
+    text-wrap: balance; /* sem palavra sozinha na última linha */
   }
 
   h1 {
@@ -97,10 +99,16 @@
     outline: none;
   }
 
-  /* O item em foco nunca para embaixo da navbar. */
+  /* O item em foco nunca para embaixo da navbar nem do botão de WhatsApp do celular. */
   html {
-    scroll-padding-block: 5rem 1rem;
+    scroll-padding-block: 5rem;
   }
+}
+
+/* Soma-se à família do token: a Italiana só tem o 400, e o navegador não deve inventar um negrito. */
+@utility font-display {
+  font-weight: 400;
+  font-synthesis: none;
 }
 
 @utility container-site {

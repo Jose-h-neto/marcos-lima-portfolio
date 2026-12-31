@@ -13,14 +13,24 @@ import { site } from '@/content/site'
       <p class="mb-esp-6 text-center">Acompanhe mais trabalhos em {{ site.instagram.rotulo }}.</p>
       <ul v-revelar class="grid grid-cols-3 gap-esp-2 lg:grid-cols-6">
         <li v-for="foto in selecaoInstagram" :key="foto.src">
-          <img
-            :src="foto.src"
-            :srcset="foto.srcset"
-            sizes="(max-width: 1023px) 33vw, 200px"
-            :alt="foto.alt"
-            loading="lazy"
-            class="aspect-square w-full object-cover"
-          />
+          <!-- Fora do Tab: o botão logo abaixo leva ao mesmo perfil. -->
+          <a
+            :href="site.instagram.url"
+            target="_blank"
+            rel="noopener"
+            tabindex="-1"
+            class="foto aperta block overflow-hidden"
+          >
+            <img
+              :src="foto.src"
+              :srcset="foto.srcset"
+              sizes="(max-width: 1023px) 33vw, 200px"
+              :alt="foto.alt"
+              loading="lazy"
+              class="aspect-square w-full object-cover"
+            />
+            <span class="sr-only">Ver no Instagram</span>
+          </a>
         </li>
       </ul>
       <p class="mt-esp-5 text-center">
@@ -29,3 +39,15 @@ import { site } from '@/content/site'
     </div>
   </section>
 </template>
+
+<style scoped>
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .foto img {
+    transition: transform 0.8s var(--ease-entrada);
+  }
+
+  .foto:hover img {
+    transform: scale(1.04);
+  }
+}
+</style>
