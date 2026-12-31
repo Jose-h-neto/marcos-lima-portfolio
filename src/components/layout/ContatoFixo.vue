@@ -15,10 +15,10 @@ const canais = computed(
 </script>
 
 <template>
-  <!-- Celular: barra embaixo. Desktop: lateral direita, no meio da altura. -->
+  <!-- Lateral direita, no meio da altura. No celular, os dois ícones ficam na navbar. -->
   <aside
     aria-label="Contato rápido"
-    class="fixed inset-x-0 bottom-0 z-10 flex bg-fundo-alt pb-[env(safe-area-inset-bottom)] md:inset-x-auto md:top-1/2 md:right-0 md:bottom-auto md:-translate-y-1/2 md:flex-col md:pb-0"
+    class="fixed top-1/2 right-0 z-10 flex -translate-y-1/2 flex-col bg-fundo-alt max-md:hidden"
   >
     <a
       v-for="canal in canais"
@@ -26,10 +26,10 @@ const canais = computed(
       :href="canal.url"
       target="_blank"
       rel="noopener"
-      class="canal relative flex min-h-12 flex-1 items-center justify-center gap-esp-2 transition-colors duration-300 hover:bg-linha motion-reduce:transition-none md:w-11 md:flex-none"
+      class="canal relative flex min-h-12 w-11 items-center justify-center transition-colors duration-300 hover:bg-linha motion-reduce:transition-none"
     >
       <BaseIcon :nome="canal.icone" :class="canal.cor" />
-      <span class="rotulo texto-centrado md:sr-only">{{ canal.nome }}</span>
+      <span class="sr-only">{{ canal.nome }}</span>
     </a>
   </aside>
 </template>

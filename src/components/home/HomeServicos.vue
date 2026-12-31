@@ -21,8 +21,8 @@ import { servicos } from '@/content/servicos'
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M0 0C0 55 100 45 100 100" class="stroke-linha" />
-            <path d="M0 0C0 55 100 45 100 100" class="cheia stroke-foco" />
+            <path d="M0 0C0 55 100 45 100 100" class="base stroke-linha" />
+            <path d="M0 0C0 55 100 45 100 100" class="cheia stroke-acento" />
           </svg>
           <div v-revelar class="servico">
             <span class="foto overflow-hidden">
@@ -111,6 +111,15 @@ li:nth-child(even) .texto {
   vector-effect: non-scaling-stroke;
 }
 
+/* Quase apagada, para o preenchimento aparecer. */
+.trecho .base {
+  opacity: 0.4;
+}
+
+.trecho .cheia {
+  stroke-width: 1.5px;
+}
+
 li:nth-child(even) .trecho {
   scale: -1 1;
 }
@@ -173,19 +182,38 @@ li:nth-child(even) .trecho {
  */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .trecho {
-      view-timeline: --trecho block 60% 40%;
+    li {
+      view-timeline: --servico block 60% 40%;
     }
 
+    /* No celular o trecho é baixo e largo: corre de lado, no tempo em que o serviço passa. */
     .cheia {
-      animation: preencher linear both;
-      animation-timeline: --trecho;
+      animation: correr linear both;
+      animation-timeline: --servico;
+      animation-range: cover 45% cover 145%;
+    }
+
+    /* No desktop desce junto com a rolagem, do meio de uma foto ao meio da próxima. */
+    @media (min-width: 761px) {
+      .cheia {
+        animation-name: preencher;
+        animation-range: cover 50% cover 160%;
+      }
     }
 
     .texto {
       animation: acender linear both;
       animation-timeline: view(block 60% 40%);
     }
+  }
+}
+
+@keyframes correr {
+  from {
+    clip-path: inset(-4px 100% -4px 0);
+  }
+  to {
+    clip-path: inset(-4px 0);
   }
 }
 

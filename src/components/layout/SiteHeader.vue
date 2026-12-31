@@ -2,10 +2,13 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import LogoMarca from '@/components/base/LogoMarca.vue'
+import BaseIcon from '@/components/base/BaseIcon.vue'
+import { useConversa } from '@/composables/conversa'
 import TemaToggle from './TemaToggle.vue'
 import { menu, site } from '@/content/site'
 
 // Ao rolar, a barra encolhe e a logo vira o monograma ML.
+const conversa = useConversa()
 const compacto = ref(false)
 // Na home, enquanto a foto da abertura está atrás da barra.
 const naAbertura = ref(true)
@@ -99,7 +102,7 @@ onBeforeUnmount(() => {
         />
       </RouterLink>
 
-      <div class="flex items-center gap-esp-3 md:gap-esp-5">
+      <div class="flex items-center gap-esp-3 max-[350px]:gap-esp-2 md:gap-esp-5">
         <ul class="hidden gap-esp-5 lg:flex">
           <li v-for="item in menu" :key="item.rota">
             <RouterLink :to="item.rota" :aria-current-value="atual(item.rota)" class="link-menu"
@@ -108,7 +111,27 @@ onBeforeUnmount(() => {
           </li>
         </ul>
 
-        <TemaToggle />
+        <!-- No celular, contato sempre à mão sem ocupar a tela. O tema vai para dentro do menu. -->
+        <div class="flex md:hidden">
+          <a
+            :href="conversa"
+            target="_blank"
+            rel="noopener"
+            aria-label="WhatsApp"
+            class="aperta grid h-11 w-10 place-items-center max-[350px]:w-9"
+            ><BaseIcon nome="whatsapp" class="size-5.5 text-whatsapp"
+          /></a>
+          <a
+            :href="site.instagram.url"
+            target="_blank"
+            rel="noopener"
+            aria-label="Instagram"
+            class="aperta grid h-11 w-10 place-items-center max-[350px]:w-9"
+            ><BaseIcon nome="instagram" class="size-5.5 text-instagram"
+          /></a>
+        </div>
+
+        <TemaToggle class="max-md:hidden" />
 
         <details
           ref="detalhes"
@@ -131,6 +154,7 @@ onBeforeUnmount(() => {
                 <span class="texto-centrado">{{ item.nome }}</span>
               </RouterLink>
             </li>
+            <li class="flex justify-center md:hidden"><TemaToggle /></li>
           </ul>
         </details>
       </div>

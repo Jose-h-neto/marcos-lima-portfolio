@@ -44,10 +44,7 @@ onMounted(() => {
         }}</span>
       </p>
       <div class="botoes flex flex-wrap items-center gap-x-esp-5 gap-y-esp-2 md:mt-esp-3">
-        <!-- No celular o WhatsApp já está na barra de baixo. -->
-        <BaseButton :href="linkWhatsapp(mensagens.horario)" solido class="max-md:hidden">
-          Chamar no WhatsApp
-        </BaseButton>
+        <BaseButton :href="linkWhatsapp(mensagens.horario)" solido> Chamar no WhatsApp </BaseButton>
         <BaseButton para="/portfolio">Ver portfólio</BaseButton>
       </div>
     </div>
@@ -176,8 +173,8 @@ onMounted(() => {
  */
 @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
   .hero {
-    --barra-contato: calc(3rem + env(safe-area-inset-bottom));
-    --base: calc(var(--barra-contato) + 9rem);
+    --margem-baixo: env(safe-area-inset-bottom);
+    --base: calc(var(--margem-baixo) + 12rem);
   }
 
   .palco {
@@ -187,12 +184,13 @@ onMounted(() => {
   .texto {
     align-items: center;
     align-self: end;
-    padding: 0 24px calc(var(--barra-contato) + 3.25rem);
+    padding: 0 24px calc(var(--margem-baixo) + 3.5rem);
     text-align: center;
   }
 
   .botoes {
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
   }
 
   .fotos {
@@ -210,7 +208,7 @@ onMounted(() => {
   }
 
   .controles {
-    bottom: var(--barra-contato);
+    bottom: var(--margem-baixo);
   }
 
   /* As setas ficam no meio da foto, acima do texto. */
@@ -221,10 +219,6 @@ onMounted(() => {
 
 /* No tablet, a barra de contato fica na lateral. */
 @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
-  .hero {
-    --barra-contato: 0rem;
-  }
-
   .frase {
     font-size: 5rem;
   }
@@ -245,7 +239,11 @@ onMounted(() => {
   }
 
   .hero {
-    --base: calc(var(--barra-contato) + 5rem);
+    --base: calc(var(--margem-baixo) + 7rem);
+  }
+
+  .botoes {
+    flex-direction: row;
   }
 }
 

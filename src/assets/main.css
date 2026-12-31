@@ -97,9 +97,9 @@
     outline: none;
   }
 
-  /* O item em foco nunca para embaixo da navbar nem da barra de contato do celular. */
+  /* O item em foco nunca para embaixo da navbar. */
   html {
-    scroll-padding-block: 5rem 5.5rem;
+    scroll-padding-block: 5rem 1rem;
   }
 }
 

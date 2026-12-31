@@ -10,7 +10,7 @@ const ano = new Date().getFullYear()
 
 <template>
   <!-- O respiro extra embaixo, no celular, é o espaço da barra de contato. -->
-  <footer class="pb-28 md:pb-esp-7">
+  <footer class="pb-esp-5 md:pb-esp-7">
     <div
       class="container-site grid pt-esp-6 gap-esp-5 text-center md:grid-cols-[1fr_1fr_auto] lg:grid-cols-3"
     >
