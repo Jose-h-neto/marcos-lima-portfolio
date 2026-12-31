@@ -14,16 +14,19 @@ import { servicos } from '@/content/servicos'
       <!-- Uma curva fina ondula de foto em foto: cada trecho se preenche com a rolagem. -->
       <ol class="lista">
         <li v-for="(servico, i) in servicos" :key="servico.nome" class="relative">
-          <svg
-            v-if="i < servicos.length - 1"
-            class="trecho"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path d="M0 0C0 55 100 45 100 100" class="base stroke-linha" />
-            <path d="M0 0C0 55 100 45 100 100" class="cheia stroke-acento" />
-          </svg>
+          <template v-if="i < servicos.length - 1">
+            <svg
+              v-for="camada in ['base stroke-linha', 'cheia stroke-acento']"
+              :key="camada"
+              class="trecho"
+              :class="camada"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M0 0C0 55 100 45 100 100" />
+            </svg>
+          </template>
           <div v-revelar class="servico">
             <span class="foto overflow-hidden">
               <img
@@ -53,8 +56,9 @@ import { servicos } from '@/content/servicos'
 <style scoped>
 /* As linhas têm a mesma altura, para a onda sair regular. */
 .lista {
-  --vao: 64px;
+  --vao: 88px;
   --foto: 120px;
+  --folga: 14px;
   display: grid;
   grid-auto-rows: 1fr;
   gap: var(--vao);
@@ -64,7 +68,7 @@ import { servicos } from '@/content/servicos'
 .servico {
   display: grid;
   grid-template-columns: var(--foto) minmax(0, 1fr);
-  gap: 16px;
+  gap: 20px;
   align-items: center;
   height: 100%;
 }
@@ -93,30 +97,33 @@ li:nth-child(even) .texto {
   letter-spacing: 0.08em;
 }
 
+/* O padding dá lugar à espessura do traço, que a máscara cortaria na borda. */
 /* No celular, cada trecho vai de baixo de uma foto até o topo da próxima, sem passar pelo texto. */
 .trecho {
   position: absolute;
-  top: calc(100% + 8px);
-  right: calc(var(--foto) / 2);
+  box-sizing: content-box;
+  top: calc(100% + var(--folga));
   left: calc(var(--foto) / 2);
+  margin: -2px;
+  padding: 2px;
   width: calc(100% - var(--foto));
-  height: calc(var(--vao) - 16px);
+  height: calc(var(--vao) - 2 * var(--folga));
   overflow: visible;
   pointer-events: none;
 }
 
 .trecho path {
   fill: none;
-  stroke-width: 1px;
   vector-effect: non-scaling-stroke;
 }
 
 /* Quase apagada, para o preenchimento aparecer. */
-.trecho .base {
+.base {
+  stroke-width: 1px;
   opacity: 0.4;
 }
 
-.trecho .cheia {
+.cheia {
   stroke-width: 1.5px;
 }
 
@@ -127,6 +134,10 @@ li:nth-child(even) .trecho {
 @media (max-width: 350px) {
   .lista {
     --foto: 100px;
+  }
+
+  .servico {
+    gap: 16px;
   }
 }
 
@@ -168,7 +179,6 @@ li:nth-child(even) .trecho {
 
   .trecho {
     top: 50%;
-    right: auto;
     left: calc(50% - var(--corredor) / 2 + 12px);
     width: calc(var(--corredor) - 24px);
     height: calc(100% + var(--vao));
@@ -176,28 +186,52 @@ li:nth-child(even) .trecho {
 }
 
 /*
- * A ponta da linha fica sempre a 60% da altura da tela: a janela de rolagem é reduzida a essa
- * altura, então cada parte começa a mudar exatamente quando a ponta chega nela.
+ * A rolagem move `--avanco` no serviço, e a linha persegue esse valor com um pequeno atraso
+ * (`--suave`), por isso desliza até parar em vez de travar junto com o dedo. A ponta se dissolve.
+ * A janela de rolagem é reduzida a 60% da altura da tela, onde fica a ponta da linha.
  * Sem suporte ou com movimento reduzido, tudo aparece aceso.
  */
+@property --avanco {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+@property --suave {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 100%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* No celular o trecho é baixo e largo: corre de lado, no tempo em que o serviço passa. */
     li {
       view-timeline: --servico block 60% 40%;
+      animation: avancar linear both;
+      animation-timeline: --servico;
+      animation-range: cover 50% cover 150%;
     }
 
-    /* No celular o trecho é baixo e largo: corre de lado, no tempo em que o serviço passa. */
     .cheia {
-      animation: correr linear both;
-      animation-timeline: --servico;
-      animation-range: cover 45% cover 145%;
+      --sentido: to right;
+      --suave: var(--avanco);
+      mask-image: linear-gradient(
+        var(--sentido),
+        #000 calc(var(--suave) * 1.3 - 30%),
+        transparent calc(var(--suave) * 1.3)
+      );
+      transition: --suave 1.1s var(--ease-entrada);
     }
 
     /* No desktop desce junto com a rolagem, do meio de uma foto ao meio da próxima. */
     @media (min-width: 761px) {
-      .cheia {
-        animation-name: preencher;
+      li {
         animation-range: cover 50% cover 160%;
+      }
+
+      .cheia {
+        --sentido: to bottom;
       }
     }
 
@@ -208,21 +242,12 @@ li:nth-child(even) .trecho {
   }
 }
 
-@keyframes correr {
+@keyframes avancar {
   from {
-    clip-path: inset(-4px 100% -4px 0);
+    --avanco: 0%;
   }
   to {
-    clip-path: inset(-4px 0);
-  }
-}
-
-@keyframes preencher {
-  from {
-    clip-path: inset(0 -2px 100%);
-  }
-  to {
-    clip-path: inset(0 -2px 0);
+    --avanco: 100%;
   }
 }
 

@@ -46,7 +46,7 @@ export const iconesDosServicos = {
   Social: 'taca',
   Artísticas: 'pincel',
   Sobrancelha: 'olho',
-  Cabelo: 'secador',
+  Cabelo: 'tesoura',
 } as const satisfies Record<NomeServico, string>
 
 export const fotosDosServicos: Record<NomeServico, { foto: Foto; foco: string }> = {

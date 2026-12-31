@@ -33,7 +33,7 @@ const ano = new Date().getFullYear()
           target="_blank"
           rel="noopener"
           class="inline-flex min-h-11 items-center gap-esp-2"
-          ><BaseIcon nome="instagram" class="text-instagram" /><span class="texto-centrado traco">{{
+          ><BaseIcon nome="instagram" /><span class="texto-centrado traco">{{
             site.instagram.rotulo
           }}</span></a
         >

@@ -117,7 +117,7 @@ onBeforeUnmount(() => {
             rel="noopener"
             aria-label="Instagram"
             class="aperta grid h-11 w-9 place-items-center max-[350px]:w-8 md:hidden"
-            ><BaseIcon nome="instagram" class="size-5.5 text-instagram"
+            ><BaseIcon nome="instagram" class="size-5.5"
           /></a>
           <TemaToggle class="max-md:w-9 max-[350px]:w-8 max-md:[&_.icone]:size-5.5" />
         </div>

@@ -23,9 +23,8 @@
     var(--fundo)
   ); /* ponta quente dos semicírculos (MeiaLua) */
   --cortina: #15100d; /* tela escura da intro */
-  /* Só nos ícones de contato. Verde escurecido para ter contraste sobre Papel e Osso. */
+  /* Só no ícone do WhatsApp. Verde escurecido para ter contraste sobre Papel e Osso. */
   --whatsapp: #0f8043;
-  --instagram: #c13584;
 }
 
 [data-theme='escuro'] {
@@ -45,7 +44,6 @@
   --cortina: #2b1d16;
   --foco: #a9816b;
   --whatsapp: #b5dfc3;
-  --instagram: #f0bfd3;
 }
 
 /* Texto sobre foto, na abertura da home: claro nos dois temas, com um véu Tinta por trás. */
@@ -59,7 +57,6 @@
   --destaque: #e05a60;
   --foco: #f0e9e2;
   --whatsapp: #f0e9e2;
-  --instagram: #f0e9e2;
   color: var(--texto);
 }
 
@@ -79,7 +76,6 @@
   --color-erro: var(--erro);
   --color-foco: var(--foco);
   --color-whatsapp: var(--whatsapp);
-  --color-instagram: var(--instagram);
 
   /* Blocos decorativos da capa do design system. Nunca em texto, botão ou fundo de seção. */
   --color-bloco-areia: #d9c9b8;

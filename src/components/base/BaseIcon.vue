@@ -6,7 +6,7 @@ import agenda from '@/assets/icones/calendar-blank.svg?raw'
 import flor from '@/assets/icones/flower-tulip.svg?raw'
 import olho from '@/assets/icones/eye.svg?raw'
 import pincel from '@/assets/icones/paint-brush.svg?raw'
-import secador from '@/assets/icones/hair-dryer.svg?raw'
+import tesoura from '@/assets/icones/scissors.svg?raw'
 import taca from '@/assets/icones/champagne.svg?raw'
 import email from '@/assets/icones/envelope-simple.svg?raw'
 import ampliar from '@/assets/icones/magnifying-glass-plus.svg?raw'
@@ -21,8 +21,7 @@ import sol from '@/assets/icones/sun.svg?raw'
 import tocar from '@/assets/icones/play.svg?raw'
 import whatsapp from '@/assets/icones/whatsapp-logo.svg?raw'
 
-// Phosphor Light inline (a estrela é a cheia), para herdar a cor do texto. O secador é da Hugeicons (MIT),
-// com o traço afinado para 1.125, o mesmo da Phosphor Light. Sempre decorativo: o rótulo fica no link.
+// Phosphor Light inline (a estrela é a cheia), para herdar a cor do texto. Sempre decorativo: o rótulo fica no link.
 const icones = {
   abrir,
   acessibilidade,
@@ -39,10 +38,10 @@ const icones = {
   olho,
   pausar,
   pincel,
-  secador,
   seta,
   sol,
   taca,
+  tesoura,
   tocar,
   whatsapp,
 }

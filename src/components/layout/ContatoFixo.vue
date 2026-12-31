@@ -9,7 +9,7 @@ const canais = computed(
   () =>
     [
       { nome: 'WhatsApp', icone: 'whatsapp', cor: 'text-whatsapp', url: conversa.value },
-      { nome: 'Instagram', icone: 'instagram', cor: 'text-instagram', url: site.instagram.url },
+      { nome: 'Instagram', icone: 'instagram', cor: 'text-texto', url: site.instagram.url },
     ] as const,
 )
 </script>
