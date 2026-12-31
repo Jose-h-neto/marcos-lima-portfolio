@@ -10,7 +10,7 @@
   --fundo-alt: #fbf8f4;
   --texto: #15100d;
   --texto-suave: #2b1d16;
-  --texto-fraco: #6b5b50;
+  --texto-fraco: #5e4f45; /* escurecido para ler também sobre os semicírculos */
   --linha: #d9c9b8;
   --acento: #6d341a;
   --acento-texto: #f0e9e2;
@@ -18,11 +18,7 @@
   --destaque: #bb3239; /* Batom: só no item ativo/hover do menu */
   --erro: #9b2226;
   --foco: #8a6450; /* Argila escurecida: o contorno precisa de 3:1 também sobre Osso */
-  --degrade: color-mix(
-    in oklab,
-    var(--linha) 85%,
-    var(--fundo)
-  ); /* ponta quente dos semicírculos (MeiaLua) */
+  --degrade: #d1b7a2; /* ponta quente dos semicírculos (MeiaLua): Areia com 25% de Argila */
   --grao: url('./grao-claro.webp');
   --cortina: #15100d; /* tela escura da intro */
   /* Só no ícone do WhatsApp. Verde escurecido para ter contraste sobre Papel e Osso. */
