@@ -120,7 +120,7 @@ li:nth-child(even) .texto {
 /* Quase apagada, para o preenchimento aparecer. */
 .base {
   stroke-width: 1px;
-  opacity: 0.4;
+  opacity: 0.6;
 }
 
 .cheia {

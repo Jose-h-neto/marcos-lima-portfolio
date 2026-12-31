@@ -5,8 +5,9 @@
 :root,
 [data-theme='claro'] {
   color-scheme: light;
-  --fundo: #fbf8f4;
-  --fundo-alt: #f0e9e2;
+  /* Osso no fundo e Papel no que fica por cima: o inverso do design system, a pedido do Joseph. */
+  --fundo: #f0e9e2;
+  --fundo-alt: #fbf8f4;
   --texto: #15100d;
   --texto-suave: #2b1d16;
   --texto-fraco: #6b5b50;
