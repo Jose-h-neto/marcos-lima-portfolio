@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import BaseIcon from '@/components/base/BaseIcon.vue'
+import { useConversa } from '@/composables/conversa'
 import { site } from '@/content/site'
 
+const conversa = useConversa()
 const ano = new Date().getFullYear()
 </script>
 
@@ -10,12 +12,12 @@ const ano = new Date().getFullYear()
   <!-- O respiro extra embaixo, no celular, é o espaço da barra de contato. -->
   <footer class="pb-28 md:pb-esp-7">
     <div
-      class="container-site grid pt-esp-7 gap-esp-5 text-center md:grid-cols-[1fr_1fr_auto] lg:grid-cols-3"
+      class="container-site grid pt-esp-6 gap-esp-5 text-center md:grid-cols-[1fr_1fr_auto] lg:grid-cols-3"
     >
       <div>
         <p class="rotulo text-texto-fraco">WhatsApp</p>
         <a
-          :href="site.whatsapp.url"
+          :href="conversa"
           target="_blank"
           rel="noopener"
           class="inline-flex min-h-11 items-center gap-esp-2"

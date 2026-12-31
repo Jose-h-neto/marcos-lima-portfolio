@@ -2,7 +2,7 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { naGaleria, voar } from '@/composables/voo'
 import { fotosDoEnsaio, type NomeEnsaio } from '@/content/ensaios'
-import { site } from '@/content/site'
+import { linkWhatsapp, mensagens } from '@/content/site'
 import BaseButton from './BaseButton.vue'
 import BaseIcon from './BaseIcon.vue'
 import LupaFoto from './LupaFoto.vue'
@@ -195,13 +195,13 @@ defineExpose({ abrir })
   >
     <div v-if="ensaio" ref="conteudo" class="flex h-full flex-col gap-esp-3 py-esp-3">
       <div class="flex items-center justify-between px-esp-4">
-        <BaseButton :href="site.whatsapp.url"
+        <BaseButton :href="linkWhatsapp(mensagens.ensaio)"
           ><span class="max-md:sr-only">Chamar no </span>WhatsApp</BaseButton
         >
         <button
           type="button"
           autofocus
-          class="aperta inline-flex min-h-12 cursor-pointer items-center gap-esp-2 bg-texto px-esp-3 text-botao font-semibold tracking-[0.14em] text-fundo uppercase"
+          class="aperta inline-flex min-h-12 cursor-pointer items-center gap-esp-2 bg-texto px-esp-3 text-botao font-light tracking-[0.14em] text-fundo uppercase"
           @click="fechar"
         >
           <span class="texto-centrado">Voltar</span>

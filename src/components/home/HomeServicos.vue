@@ -1,66 +1,90 @@
 <script setup lang="ts">
+import BaseIcon from '@/components/base/BaseIcon.vue'
 import MeiaLua from '@/components/base/MeiaLua.vue'
 import { vRevelar } from '@/composables/revelar'
-import { fotosDosServicos } from '@/content/home'
+import { fotosDosServicos, iconesDosServicos } from '@/content/home'
 import { servicos } from '@/content/servicos'
 </script>
 
 <template>
-  <section id="servicos" class="relative py-esp-7 md:py-esp-8">
+  <section id="servicos" class="relative secao">
     <MeiaLua lado="direita" class="-top-esp-8" />
     <div class="container-site">
-      <h2 v-revelar class="mb-esp-6 text-center">Serviços</h2>
-      <!-- Linha do tempo: o fio se preenche com a rolagem e acende cada serviço quando passa. -->
-      <div class="relative">
-        <span class="trilho bg-linha" aria-hidden="true" />
-        <span class="trilho progresso bg-acento" aria-hidden="true" />
-        <ol class="grid gap-esp-5">
-          <li v-for="(servico, i) in servicos" :key="servico.nome" v-revelar>
-            <div class="servico">
-              <span class="foto overflow-hidden">
-                <img
-                  :src="fotosDosServicos[servico.nome].foto.src"
-                  :srcset="fotosDosServicos[servico.nome].foto.srcset"
-                  sizes="(max-width: 760px) 104px, 240px"
-                  :alt="fotosDosServicos[servico.nome].foto.alt"
-                  :style="{ objectPosition: fotosDosServicos[servico.nome].foco }"
-                  loading="lazy"
-                  class="aspect-square w-full object-cover"
-                />
-              </span>
-              <span class="no" aria-hidden="true" />
-              <div class="texto grid gap-esp-1 md:gap-esp-2">
-                <span class="rotulo text-texto-suave">{{ String(i + 1).padStart(2, '0') }}</span>
-                <h3 class="nome">{{ servico.nome }}</h3>
-                <p>{{ servico.frase }}</p>
-              </div>
+      <h2 v-revelar class="mb-esp-5 text-center">Serviços</h2>
+      <!-- Uma curva fina ondula de foto em foto: cada trecho se preenche com a rolagem. -->
+      <ol class="lista">
+        <li v-for="(servico, i) in servicos" :key="servico.nome" class="relative">
+          <svg
+            v-if="i < servicos.length - 1"
+            class="trecho"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0 0C0 55 100 45 100 100" class="stroke-linha" />
+            <path d="M0 0C0 55 100 45 100 100" class="cheia stroke-foco" />
+          </svg>
+          <div v-revelar class="servico">
+            <span class="foto overflow-hidden">
+              <img
+                :src="fotosDosServicos[servico.nome].foto.src"
+                :srcset="fotosDosServicos[servico.nome].foto.srcset"
+                sizes="(max-width: 760px) 120px, 240px"
+                :alt="fotosDosServicos[servico.nome].foto.alt"
+                :style="{ objectPosition: fotosDosServicos[servico.nome].foco }"
+                loading="lazy"
+                class="aspect-square w-full object-cover"
+              />
+            </span>
+            <div class="texto grid gap-esp-2">
+              <h3 class="nome flex items-center gap-esp-2">
+                <BaseIcon :nome="iconesDosServicos[servico.nome]" class="size-5 text-acento" />
+                <span class="texto-centrado">{{ servico.nome }}</span>
+              </h3>
+              <p>{{ servico.frase }}</p>
             </div>
-          </li>
-        </ol>
-      </div>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 </template>
 
 <style scoped>
-/* No celular: fio à esquerda, foto pequena e texto lado a lado. */
+/* As linhas têm a mesma altura, para a onda sair regular. */
+.lista {
+  --vao: 64px;
+  --foto: 120px;
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--vao);
+}
+
+/* Foto e texto trocam de lado a cada serviço. */
 .servico {
   display: grid;
-  grid-template-columns: 9px 104px minmax(0, 1fr);
+  grid-template-columns: var(--foto) minmax(0, 1fr);
   gap: 16px;
   align-items: center;
+  height: 100%;
 }
 
 .servico > * {
   grid-row: 1;
 }
 
-.foto {
+li:nth-child(even) .servico {
+  grid-template-columns: minmax(0, 1fr) var(--foto);
+}
+
+li:nth-child(even) .foto {
   grid-column: 2;
 }
 
-.texto {
-  grid-column: 3;
+li:nth-child(even) .texto {
+  grid-column: 1;
+  justify-items: end;
+  text-align: right;
 }
 
 /* "Sobrancelha" precisa caber ao lado da foto em telas de 320px. */
@@ -69,31 +93,46 @@ import { servicos } from '@/content/servicos'
   letter-spacing: 0.08em;
 }
 
-.no {
-  position: relative;
-  width: 9px;
-  height: 9px;
-  background: var(--acento);
+/* No celular, cada trecho vai de baixo de uma foto até o topo da próxima, sem passar pelo texto. */
+.trecho {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: calc(var(--foto) / 2);
+  left: calc(var(--foto) / 2);
+  width: calc(100% - var(--foto));
+  height: calc(var(--vao) - 16px);
+  overflow: visible;
+  pointer-events: none;
 }
 
-.trilho {
-  position: absolute;
-  inset-block: 0;
-  left: 4px;
-  width: 1px;
+.trecho path {
+  fill: none;
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+li:nth-child(even) .trecho {
+  scale: -1 1;
 }
 
 @media (max-width: 350px) {
-  .servico {
-    grid-template-columns: 9px 88px minmax(0, 1fr);
+  .lista {
+    --foto: 100px;
   }
 }
 
-/* No desktop: fio no meio, foto e texto trocando de lado. */
+/* No desktop, a linha cruza o corredor do meio, da borda de uma foto à borda da próxima. */
 @media (min-width: 761px) {
-  .servico {
-    grid-template-columns: minmax(0, 1fr) 9px minmax(0, 1fr);
-    gap: 48px;
+  .lista {
+    --vao: 32px;
+    --foto: 240px;
+    --corredor: 176px;
+  }
+
+  .servico,
+  li:nth-child(even) .servico {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--corredor);
   }
 
   .nome {
@@ -102,52 +141,45 @@ import { servicos } from '@/content/servicos'
   }
 
   .foto {
-    grid-column: 1;
     justify-self: end;
-    width: min(100%, 240px);
-  }
-
-  .no {
-    grid-column: 2;
+    width: min(100%, var(--foto));
   }
 
   .texto {
-    grid-column: 3;
     max-width: 340px;
   }
 
   li:nth-child(even) .foto {
-    grid-column: 3;
     justify-self: start;
   }
 
   li:nth-child(even) .texto {
-    grid-column: 1;
     justify-self: end;
-    text-align: right;
   }
 
-  .trilho {
-    left: calc(50% - 0.5px);
+  .trecho {
+    top: 50%;
+    right: auto;
+    left: calc(50% - var(--corredor) / 2 + 12px);
+    width: calc(var(--corredor) - 24px);
+    height: calc(100% + var(--vao));
   }
 }
 
 /*
- * A ponta do fio fica sempre a 60% da altura da tela: a janela de rolagem é reduzida a essa
+ * A ponta da linha fica sempre a 60% da altura da tela: a janela de rolagem é reduzida a essa
  * altura, então cada parte começa a mudar exatamente quando a ponta chega nela.
  * Sem suporte ou com movimento reduzido, tudo aparece aceso.
  */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .progresso {
-      transform-origin: top;
-      animation: preencher linear both;
-      animation-timeline: view(block 60% 40%);
+    .trecho {
+      view-timeline: --trecho block 60% 40%;
     }
 
-    .no {
-      animation: acender-no linear both;
-      animation-timeline: view(block 60% 40%);
+    .cheia {
+      animation: preencher linear both;
+      animation-timeline: --trecho;
     }
 
     .texto {
@@ -159,19 +191,16 @@ import { servicos } from '@/content/servicos'
 
 @keyframes preencher {
   from {
-    transform: scaleY(0);
+    clip-path: inset(0 -2px 100%);
   }
-}
-
-@keyframes acender-no {
-  from {
-    background: var(--linha);
+  to {
+    clip-path: inset(0 -2px 0);
   }
 }
 
 @keyframes acender {
   from {
-    opacity: 0.65; /* abaixo disso o texto apagado perde o contraste mínimo */
+    opacity: 0.85; /* texto fino: mais apagado que isso fica difícil de ler */
   }
   50%,
   to {

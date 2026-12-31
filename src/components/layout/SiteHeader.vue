@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import LogoMarca from '@/components/base/LogoMarca.vue'
 import TemaToggle from './TemaToggle.vue'
@@ -7,6 +7,8 @@ import { menu, site } from '@/content/site'
 
 // Ao rolar, a barra encolhe e a logo vira o monograma ML.
 const compacto = ref(false)
+// Na home, enquanto a foto da abertura está atrás da barra.
+const naAbertura = ref(true)
 
 const menuAberto = ref(false)
 const detalhes = ref<HTMLDetailsElement>()
@@ -15,14 +17,22 @@ const route = useRoute()
 // Na home a logo leva "Beauty"; nas outras páginas, não.
 const naHome = computed(() => route.path === '/')
 
-// No celular, a barra some no topo da home: fica só um degradê sobre a foto da abertura.
-const sobreFoto = computed(() => naHome.value && !compacto.value && !menuAberto.value)
+// Sobre a foto da abertura, a barra é só um degradê; ao rolar, vira um véu escuro translúcido.
+const sobreFoto = computed(() => naHome.value && naAbertura.value && !menuAberto.value)
 
-// O router ignora a âncora: sem isto, Serviços ficaria marcado na home inteira.
-const atual = (rota: string) => (rota.includes('#') ? 'false' : 'page')
+// Serviços é uma seção da home, e o router ignora a âncora: quem diz onde a pessoa está é a rolagem.
+const emServicos = ref(false)
+const atual = (rota: string) => {
+  if (rota.includes('#')) return emServicos.value ? 'location' : 'false'
+  return rota === '/' && emServicos.value ? 'false' : 'page'
+}
 
 function aoRolar() {
   compacto.value = window.scrollY > 24
+  naAbertura.value = window.scrollY < Math.max(window.innerHeight, 560) - 64
+  const secao = document.getElementById('servicos')?.getBoundingClientRect()
+  const meio = window.innerHeight / 2
+  emServicos.value = !!secao && secao.top < meio && secao.bottom > meio
 }
 
 function aoClicarFora(evento: MouseEvent) {
@@ -37,7 +47,10 @@ function fecharComEsc() {
 
 watch(
   () => route.fullPath,
-  () => (menuAberto.value = false),
+  () => {
+    menuAberto.value = false
+    nextTick(aoRolar)
+  },
 )
 
 onMounted(() => {
@@ -58,7 +71,7 @@ onBeforeUnmount(() => {
     class="barra fixed inset-x-0 top-0 z-20"
     :class="[
       menuAberto ? 'bg-fundo' : 'bg-fundo/50 backdrop-blur-xl escuro:bg-fundo/60',
-      { 'sobre-foto': sobreFoto },
+      { 'sobre-foto': sobreFoto, compacta: compacto },
     ]"
   >
     <nav
@@ -126,30 +139,33 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-@media (max-width: 760px) {
-  .barra {
-    transition: background-color 0.3s;
-  }
+.barra {
+  transition: background-color 0.3s;
+}
 
-  .barra::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 -40px;
-    z-index: -1;
-    background: linear-gradient(rgb(21 16 13 / 0.65), rgb(21 16 13 / 0.46) 50%, transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-    pointer-events: none;
-  }
+.barra::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -40px;
+  z-index: -1;
+  background: linear-gradient(rgb(21 16 13 / 0.65), rgb(21 16 13 / 0.46) 50%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
 
-  .barra.sobre-foto {
-    background: transparent;
-    backdrop-filter: none;
-  }
+.barra.sobre-foto {
+  background: transparent;
+  backdrop-filter: none;
+}
 
-  .barra.sobre-foto::before {
-    opacity: 1;
-  }
+.barra.sobre-foto:not(.compacta)::before {
+  opacity: 1;
+}
+
+.barra.sobre-foto.compacta {
+  background: rgb(21 16 13 / 0.55);
+  backdrop-filter: blur(24px);
 }
 
 .link-menu {
@@ -180,7 +196,7 @@ onBeforeUnmount(() => {
 }
 
 .link-menu:focus-visible span::after,
-.link-menu[aria-current='page'] span::after {
+.link-menu:is([aria-current='page'], [aria-current='location']) span::after {
   transform: scaleX(1);
   transform-origin: left;
 }

@@ -48,17 +48,17 @@
   --instagram: #f0bfd3;
 }
 
-/* Texto sobre foto, na abertura do celular: claro nos dois temas, com um véu Tinta por trás. */
-@media (max-width: 760px) {
-  .sobre-foto {
-    --texto: #f0e9e2;
-    --texto-fraco: #f0e9e2;
-    --acento: #f0e9e2;
-    --acento-texto: #15100d;
-    --destaque: #e05a60;
-    --foco: #f0e9e2;
-    color: var(--texto);
-  }
+/* Texto sobre foto, na abertura da home: claro nos dois temas, com um véu Tinta por trás. */
+.sobre-foto {
+  --fundo: #15100d;
+  --texto: #f0e9e2;
+  --texto-fraco: #f0e9e2;
+  --acento: #f0e9e2;
+  --acento-texto: #15100d;
+  --acento-hover: #d9c9b8;
+  --destaque: #e05a60;
+  --foco: #f0e9e2;
+  color: var(--texto);
 }
 
 /* Cores que mudam com o tema: a utility aponta para a variável semântica. */
@@ -95,7 +95,8 @@
   --breakpoint-md: 761px; /* o menu do design system vira botão até 760px */
   --breakpoint-lg: 1024px;
 
-  --font-display: 'Tenor Sans', 'Josefin Sans', Futura, sans-serif;
+  /* Títulos na Josefin em peso fino, para acompanhar a logo. A Tenor Sans só tem um peso. */
+  --font-display: 'Josefin Sans', Futura, sans-serif;
   --font-sans: 'Josefin Sans', Futura, 'Century Gothic', sans-serif;
 
   --text-display: clamp(2.75rem, 7vw, 5rem);
@@ -110,6 +111,7 @@
   --text-corpo--line-height: 1.6;
   --text-pequeno: 0.9375rem;
   --text-pequeno--line-height: 1.5;
+  --text-pequeno--font-weight: 300; /* pequeno e fino ao mesmo tempo fica difícil de ler */
   --text-botao: 0.8125rem;
   --text-botao--line-height: 1.6;
   --text-rotulo: 0.75rem;

@@ -5,7 +5,7 @@ import { retrato, sobre } from '@/content/home'
 </script>
 
 <template>
-  <section class="py-esp-7 md:py-esp-9">
+  <section class="secao">
     <div v-revelar class="container-site grid items-center gap-esp-6 md:grid-cols-2">
       <!-- Blocos da capa saindo de trás do retrato. -->
       <div class="relative pr-esp-6 pb-esp-6">

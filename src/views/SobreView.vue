@@ -2,17 +2,19 @@
 import BaseButton from '@/components/base/BaseButton.vue'
 import MeiaLua from '@/components/base/MeiaLua.vue'
 import { vRevelar } from '@/composables/revelar'
-import { site } from '@/content/site'
+import { linkWhatsapp, mensagens } from '@/content/site'
 import { paginaSobre as sobre } from '@/content/sobre'
 </script>
 
 <template>
-  <section class="relative py-esp-6 md:py-esp-7">
+  <section class="relative secao">
     <MeiaLua lado="esquerda" class="top-esp-8" />
     <div class="container-site grid items-center gap-esp-6 md:grid-cols-2">
       <div v-revelar class="centro-no-celular grid gap-esp-4 md:pr-esp-6">
         <h1 class="text-h3">Sobre</h1>
-        <p class="frase font-display text-acento">{{ sobre.frase }}</p>
+        <p class="frase font-display font-extralight tracking-[0.08em] text-acento uppercase">
+          {{ sobre.frase }}
+        </p>
         <p v-for="paragrafo in sobre.apresentacao" :key="paragrafo">{{ paragrafo }}</p>
       </div>
       <img
@@ -29,7 +31,7 @@ import { paginaSobre as sobre } from '@/content/sobre'
     </div>
   </section>
 
-  <section class="py-esp-7 md:py-esp-8">
+  <section class="secao">
     <div class="container-site grid items-center gap-esp-6 md:grid-cols-2">
       <div v-revelar class="grid grid-cols-2 gap-1.5">
         <img
@@ -52,7 +54,7 @@ import { paginaSobre as sobre } from '@/content/sobre'
     </div>
   </section>
 
-  <section class="relative py-esp-7 md:py-esp-8">
+  <section class="relative secao">
     <MeiaLua lado="direita" class="top-0" />
     <div class="container-site grid gap-esp-5">
       <div v-revelar class="mx-auto grid max-w-240 gap-esp-3 text-center">
@@ -78,9 +80,9 @@ import { paginaSobre as sobre } from '@/content/sobre'
     </div>
   </section>
 
-  <section class="container-site grid justify-items-center gap-esp-4 py-esp-7 text-center">
+  <section class="container-site grid justify-items-center gap-esp-4 secao text-center">
     <h2>{{ sobre.convite }}</h2>
-    <BaseButton :href="site.whatsapp.url" solido>Chamar no WhatsApp</BaseButton>
+    <BaseButton :href="linkWhatsapp(mensagens.sobre)" solido>Chamar no WhatsApp</BaseButton>
   </section>
 </template>
 

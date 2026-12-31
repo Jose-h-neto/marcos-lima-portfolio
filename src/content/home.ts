@@ -4,7 +4,6 @@ import type { NomeServico } from './servicos'
 // `foco` é o ponto da foto que não pode ser cortado (object-position).
 export const hero = {
   // Provisória até o Marcos aprovar.
-  rotulo: 'Vamos marcar um horário?',
   frase: { destaque: 'Sua beleza', apoio: 'assinada por mim.' },
   slides: [
     { foto: foto('coque-olho-esfumado', 1), foco: '50% 30%' },
@@ -39,6 +38,15 @@ export const retrato = {
   ...foto('delineado-grafico-batom-preto', 1),
   alt: 'Marcos Lima com delineado gráfico e batom preto, em fundo roxo',
 }
+
+// Ícones Phosphor Light, um por serviço.
+export const iconesDosServicos = {
+  Noivas: 'flor',
+  Social: 'taca',
+  Artísticas: 'pincel',
+  Sobrancelha: 'olho',
+  Cabelo: 'secador',
+} as const satisfies Record<NomeServico, string>
 
 export const fotosDosServicos: Record<NomeServico, { foto: Foto; foco: string }> = {
   Noivas: { foto: foto('noiva-lirios', 5), foco: '50% 20%' },

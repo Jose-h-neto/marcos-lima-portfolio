@@ -18,7 +18,7 @@ const dadosEstruturados = JSON.stringify({
       url: enderecoDe(''),
       name: NOME_COMPLETO,
       inLanguage: 'pt-BR',
-      about: { '@id': enderecoDe('#marcos') },
+      about: { '@id': enderecoDe('#negocio') },
     },
     {
       '@type': 'Person',
@@ -26,23 +26,31 @@ const dadosEstruturados = JSON.stringify({
       name: site.nome,
       alternateName: NOME_COMPLETO,
       jobTitle: site.profissaoCompleta,
-      url: enderecoDe(''),
-      telephone: site.whatsapp.telefone,
+      url: enderecoDe('sobre'),
       sameAs: [site.instagram.url],
+      worksFor: { '@id': enderecoDe('#negocio') },
+    },
+    {
+      // Negócio local. Faltam rua, número e horário: entram quando o Marcos confirmar.
+      '@type': 'HealthAndBeautyBusiness',
+      '@id': enderecoDe('#negocio'),
+      name: NOME_COMPLETO,
+      description: `${site.profissaoCompleta} em ${site.cidade}. Atendimento no ${site.salao}.`,
+      url: enderecoDe(''),
+      image: PREVIA,
+      telephone: site.whatsapp.telefone,
+      founder: { '@id': enderecoDe('#marcos') },
+      sameAs: [site.instagram.url],
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: site.cidade,
+        addressRegion: 'MG',
+        addressCountry: 'BR',
+      },
       makesOffer: servicos.map(({ completo, frase }) => ({
         '@type': 'Offer',
         itemOffered: { '@type': 'Service', name: completo, description: frase },
       })),
-      workLocation: {
-        '@type': 'Place',
-        name: site.salao,
-        address: {
-          '@type': 'PostalAddress',
-          addressLocality: site.cidade,
-          addressRegion: 'MG',
-          addressCountry: 'BR',
-        },
-      },
     },
   ],
 })

@@ -1,14 +1,15 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import BaseButton from '@/components/base/BaseButton.vue'
 import BaseIcon from '@/components/base/BaseIcon.vue'
 import type { Foto } from '@/content/ensaios'
 import { hero } from '@/content/home'
-import { site } from '@/content/site'
+import { linkWhatsapp, mensagens, site } from '@/content/site'
 
 const atual = ref(0)
 const tocando = ref(false)
-const montado = ref(false)
+// Só a foto atual e a próxima: as outras não pesam na entrada.
+const carregadas = ref(new Set([0]))
 
 function mudar(passo: 1 | -1) {
   const total = hero.slides.length
@@ -19,52 +20,49 @@ function mudar(passo: 1 | -1) {
 const alturaTotal = ({ largura, altura }: Foto) => `${Math.round((largura / altura) * 80)}vh`
 
 onMounted(() => {
-  // As outras fotos só carregam depois da primeira.
-  montado.value = true
+  watch(atual, (i) => carregadas.value.add(i).add((i + 1) % hero.slides.length), {
+    immediate: true,
+    flush: 'sync',
+  })
   tocando.value = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 })
 </script>
 
 <template>
-  <!-- Sobe por baixo da navbar, que é translúcida. -->
-  <section aria-label="Destaques" class="hero -mt-18 grid md:-mt-22 md:min-h-140 md:grid-cols-2">
+  <!-- Foto em tela cheia, por baixo da navbar. -->
+  <section aria-label="Destaques" class="hero -mt-18 grid md:-mt-22">
     <h1 class="sr-only">{{ site.nome }}, {{ site.profissao }} em {{ site.cidade }}</h1>
 
-    <div
-      class="texto sobre-foto flex flex-col justify-center gap-esp-3 md:gap-esp-4 md:py-esp-5 md:pt-22 md:pr-esp-7"
-    >
-      <p
-        class="convite rotulo flex min-h-10 items-center rounded-full md:self-start border border-acento px-5 text-acento max-[350px]:px-4 max-[350px]:tracking-[0.14em] md:max-lg:px-4 md:max-lg:tracking-[0.14em]"
-      >
-        <span class="texto-centrado">{{ hero.rotulo }}</span>
-      </p>
+    <div class="texto sobre-foto flex flex-col gap-esp-3 md:gap-esp-4">
       <p class="frase">
-        <span class="beleza block font-display text-acento">{{ hero.frase.destaque }}</span>
+        <span class="beleza block font-display font-extralight text-acento">{{
+          hero.frase.destaque
+        }}</span>
         {{ ' ' }}
-        <span class="apoio block font-sans font-light text-texto-fraco">{{
+        <span class="apoio block font-sans font-extralight text-texto-fraco">{{
           hero.frase.apoio
         }}</span>
       </p>
       <div class="botoes flex flex-wrap items-center gap-x-esp-5 gap-y-esp-2 md:mt-esp-3">
-        <!-- No celular o WhatsApp já está na barra de baixo, e a foto ocupa a tela inteira. -->
-        <BaseButton :href="site.whatsapp.url" solido class="max-md:hidden">
+        <!-- No celular o WhatsApp já está na barra de baixo. -->
+        <BaseButton :href="linkWhatsapp(mensagens.horario)" solido class="max-md:hidden">
           Chamar no WhatsApp
         </BaseButton>
         <BaseButton para="/portfolio">Ver portfólio</BaseButton>
       </div>
     </div>
 
-    <div class="palco relative overflow-hidden bg-fundo-alt">
+    <div class="palco relative overflow-hidden">
       <div class="fotos absolute inset-0">
         <template v-for="(slide, i) in hero.slides" :key="slide.foto.src">
           <img
-            v-if="i === 0 || montado"
+            v-if="carregadas.has(i)"
             :src="slide.foto.src"
             :srcset="slide.foto.srcset"
             :sizes="
               slide.foto.largura > slide.foto.altura
                 ? `(max-width: 760px) ${alturaTotal(slide.foto)}, 90vw`
-                : `(max-width: 760px) ${alturaTotal(slide.foto)}, 50vw`
+                : `(max-width: 760px) ${alturaTotal(slide.foto)}, 75vw`
             "
             :alt="slide.foto.alt"
             :aria-hidden="i !== atual"
@@ -76,7 +74,7 @@ onMounted(() => {
         </template>
       </div>
 
-      <span class="veu absolute inset-0 md:hidden" aria-hidden="true" />
+      <span class="veu absolute inset-0" aria-hidden="true" />
 
       <!-- Cada lateral da foto é clicável de cima a baixo; a seta só mostra onde. -->
       <button
@@ -99,7 +97,7 @@ onMounted(() => {
       <!-- Um fio por foto. O da foto atual se preenche e, quando termina, entra a próxima.
            A folga da direita livra o botão da barra fixa de contato. -->
       <div
-        class="controles absolute inset-x-0 bottom-0 flex items-center gap-esp-2 px-esp-4 pt-esp-7 pb-esp-2 md:pr-18"
+        class="controles absolute inset-x-0 bottom-0 flex items-center gap-esp-2 px-esp-4 pt-esp-7 pb-esp-2"
       >
         <button
           v-for="(slide, i) in hero.slides"
@@ -134,52 +132,67 @@ onMounted(() => {
 
 <style scoped>
 .frase {
-  font-size: clamp(2.75rem, 15vw, 5rem);
+  font-size: clamp(2.25rem, 12vw, 4.5rem);
   line-height: 1.05;
   white-space: nowrap;
 }
 
-/* A Tenor Sans só tem um peso: o contraste vem do tamanho, da cor e da Josefin fina. */
+/* Maiúsculas espaçadas, como nos outros títulos. O recuo tira o espaço que sobra na última letra. */
+.beleza {
+  margin-right: -0.08em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Tudo em traço fino, como a logo: a hierarquia vem do tamanho. */
 .apoio {
   margin-top: 0.15em;
   font-size: 0.5em;
 }
 
-/* No celular: foto na tela inteira, texto centralizado na parte de baixo, sobre um véu. */
-@media (max-width: 760px) {
+/* Texto e foto ocupam a mesma célula. Só os botões recebem o toque: o resto passa para a foto. */
+.texto,
+.palco {
+  grid-area: 1 / 1;
+}
+
+.palco {
+  height: 100svh;
+  background: #15100d;
+}
+
+.texto {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.botoes {
+  pointer-events: auto;
+}
+
+/*
+ * No celular e no tablet em pé, a foto termina antes do texto e se funde no Tinta: a boca não fica coberta.
+ * `--base` é o que o texto ocupa abaixo da foto. É fixo, então vale para tela alta ou baixa.
+ */
+@media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
   .hero {
     --barra-contato: calc(3rem + env(safe-area-inset-bottom));
-    /* Quanto o texto ocupa abaixo da foto. É fixo, então vale para tela alta ou baixa. */
     --base: calc(var(--barra-contato) + 9rem);
   }
 
-  .texto,
   .palco {
-    grid-area: 1 / 1;
-  }
-
-  .palco {
-    height: 100svh;
     min-height: 30rem;
   }
 
-  /* Só o botão recebe o toque; o resto passa para as laterais da foto. */
   .texto {
-    z-index: 1;
     align-items: center;
     align-self: end;
     padding: 0 24px calc(var(--barra-contato) + 3.25rem);
     text-align: center;
-    pointer-events: none;
   }
 
   .botoes {
-    pointer-events: auto;
-  }
-
-  /* A foto termina antes do texto e se funde no Tinta: o rosto sobe e a boca não fica coberta. */
-  .palco {
-    background: #15100d;
+    justify-content: center;
   }
 
   .fotos {
@@ -190,9 +203,9 @@ onMounted(() => {
     background: linear-gradient(
       to top,
       rgb(21 16 13) var(--base),
-      rgb(21 16 13 / 0.75) calc(var(--base) + 5rem),
-      rgb(21 16 13 / 0.4) calc(var(--base) + 9rem),
-      transparent calc(var(--base) + 15rem)
+      rgb(21 16 13 / 0.75) calc(var(--base) + 4rem),
+      rgb(21 16 13 / 0.3) calc(var(--base) + 8rem),
+      transparent calc(var(--base) + 12rem)
     );
   }
 
@@ -206,31 +219,23 @@ onMounted(() => {
   }
 }
 
-@media (min-width: 761px) {
-  /* Alinha o texto com a logo. */
-  .texto {
-    padding-left: max(24px, (100vw - 1240px) / 2);
+/* No tablet, a barra de contato fica na lateral. */
+@media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
+  .hero {
+    --barra-contato: 0rem;
   }
 
   .frase {
-    font-size: clamp(2.75rem, 6.6vw, 6.25rem);
+    font-size: 5rem;
   }
 
-  .hero {
-    height: 100svh;
-  }
-
-  .palco {
-    height: 100%;
+  .controles {
+    padding-right: 4.5rem;
   }
 }
 
-/* Celular deitado: sobra pouca altura, então só a frase e o botão. */
+/* Celular deitado: sobra pouca altura. */
 @media (max-width: 760px) and (max-height: 480px) {
-  .convite {
-    display: none;
-  }
-
   .palco {
     min-height: 100svh;
   }
@@ -244,12 +249,52 @@ onMounted(() => {
   }
 }
 
-/* Cada passo começa quando o anterior já está pousando: o convite, "Sua beleza" sobe, "assinada por mim." é escrita, os botões. */
-@media (prefers-reduced-motion: no-preference) {
-  .convite {
-    animation: surgir 0.5s linear backwards;
+/*
+ * No desktop, a foto fica à direita e a lateral esquerda se funde no Tinta, onde entra a frase.
+ * Quase todas as fotos são em pé: esticadas na tela inteira, o rosto seria cortado.
+ */
+@media (min-width: 1101px), (min-width: 761px) and (orientation: landscape) {
+  /* Alinhado à logo, menos em tela estreita: ali a seta precisa caber antes da frase. */
+  .hero {
+    --margem: max(4.5rem, (100vw - 1240px) / 2);
   }
 
+  .palco {
+    min-height: 35rem;
+  }
+
+  .texto {
+    align-self: center;
+    justify-self: start;
+    padding-left: var(--margem);
+  }
+
+  .frase {
+    font-size: clamp(2.5rem, 4.8vw, 4.5rem);
+  }
+
+  .fotos {
+    left: 26%;
+  }
+
+  .veu {
+    background: linear-gradient(
+      to right,
+      rgb(21 16 13) 26%,
+      rgb(21 16 13 / 0.82) 34%,
+      rgb(21 16 13 / 0.45) 43%,
+      transparent 56%
+    );
+  }
+
+  /* O fio começa na margem do texto; à direita, livra a barra fixa de contato. */
+  .controles {
+    padding-inline: var(--margem) max(4.5rem, var(--margem));
+  }
+}
+
+/* Cada passo começa quando o anterior já está pousando: "Sua beleza" sobe, "assinada por mim." é escrita, os botões. */
+@media (prefers-reduced-motion: no-preference) {
   .beleza {
     animation: subir 1s 0.15s var(--ease-entrada) backwards;
   }
@@ -324,7 +369,7 @@ onMounted(() => {
   display: flex;
   align-items: center;
   width: 30%;
-  padding: 4.5rem 12px 0;
+  padding: 4.5rem 4px 0;
   cursor: pointer;
 }
 
@@ -339,13 +384,22 @@ onMounted(() => {
   transition: scale 0.45s var(--ease-entrada);
 }
 
-.lateral:focus-visible .seta {
-  scale: 1.6;
+/* Crescem para dentro da tela, a partir da borda. */
+.lateral:first-of-type .seta {
+  transform-origin: 10px center;
+}
+
+.lateral:last-of-type .seta {
+  transform-origin: calc(100% - 10px) center;
+}
+
+.lateral:is(:focus-visible, :active) .seta {
+  scale: 2.4;
 }
 
 @media (hover: hover) {
   .lateral:hover .seta {
-    scale: 1.6;
+    scale: 2.4;
   }
 }
 
@@ -355,10 +409,14 @@ onMounted(() => {
   }
 }
 
-/* No desktop, a seta da direita se afasta da barra fixa de WhatsApp e Instagram. */
+/* A seta da direita encosta na barra fixa de WhatsApp e Instagram. */
 @media (min-width: 761px) {
   .lateral {
-    padding: 0 60px 0 16px;
+    padding: 0 4px;
+  }
+
+  .lateral:last-of-type {
+    padding-right: 48px;
   }
 }
 
@@ -396,7 +454,7 @@ onMounted(() => {
 
 <style>
 /* A abertura do hero e o tempo das fotos só começam quando a intro libera o site. */
-html[data-intro] .hero :is(.convite, .beleza, .apoio, .botoes, .tempo) {
+html[data-intro] .hero :is(.beleza, .apoio, .botoes, .tempo) {
   animation-play-state: paused !important;
 }
 </style>

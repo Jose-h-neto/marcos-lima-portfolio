@@ -1,24 +1,12 @@
-@import '@fontsource/tenor-sans/latin-400.css';
+@import '@fontsource/josefin-sans/latin-200.css';
 @import '@fontsource/josefin-sans/latin-300.css';
-@import '@fontsource/josefin-sans/latin-400.css';
-@import '@fontsource/josefin-sans/latin-600.css';
 /* Procura classes só em src/, para não ler os HTML de docs/. */
 @import 'tailwindcss' source('..');
 @import './tokens.css';
 @import './botoes.css';
 
-/* No celular, o que está em `sobre-foto` usa as cores do escuro nos dois temas (ver tokens.css). */
-@custom-variant escuro {
-  &:where([data-theme='escuro'], [data-theme='escuro'] *) {
-    @slot;
-  }
-
-  @media (max-width: 760px) {
-    &:where(.sobre-foto *) {
-      @slot;
-    }
-  }
-}
+/* O que está em `sobre-foto` usa as cores do escuro nos dois temas (ver tokens.css). */
+@custom-variant escuro (&:where([data-theme='escuro'], [data-theme='escuro'] *, .sobre-foto *));
 
 @layer base {
   html {
@@ -59,14 +47,14 @@
   }
 
   body {
-    @apply bg-fundo font-sans text-corpo text-texto;
+    @apply bg-fundo font-sans text-corpo font-extralight text-texto;
     font-variant-numeric: lining-nums;
   }
 
   h1,
   h2,
   h3 {
-    @apply font-display font-normal uppercase;
+    @apply font-display font-extralight uppercase;
     letter-spacing: 0.12em;
   }
 
@@ -120,6 +108,11 @@
   margin-inline: auto;
 }
 
+/* Respiro único entre as seções: o mesmo em todas, para a página ler como uma coisa só. */
+@utility secao {
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
 /* Centraliza o texto só no celular, junto com o traço dos títulos. */
 @utility centro-no-celular {
   @media (max-width: 760px) {
@@ -168,7 +161,7 @@
 @utility rotulo {
   font-size: var(--text-rotulo);
   line-height: var(--text-rotulo--line-height);
-  font-weight: 600;
+  font-weight: 300;
   letter-spacing: 0.22em;
   text-transform: uppercase;
 }

@@ -5,7 +5,8 @@ import sharp from 'sharp'
 
 const ORIGEM = 'assets'
 const DESTINO = 'src/assets/ensaios'
-const LARGURAS = { p: 800, g: 2000 }
+// `g` é a de ampliar. As outras existem para cada tela baixar só o que precisa.
+const LARGURAS = { mini: 480, p: 800, m: 1200, g: 2000 }
 
 await rm(DESTINO, { recursive: true, force: true })
 await mkdir(DESTINO, { recursive: true })
@@ -24,9 +25,9 @@ for (const { name: ensaio } of pastas) {
         sharp(`${ORIGEM}/${ensaio}/${arquivo}`)
           .rotate()
           .resize({ width: LARGURAS[tamanho], withoutEnlargement: true })
-          .webp({ quality: 80 })
+          .webp({ quality: tamanho === 'g' ? 80 : 70 })
           .toFile(`${DESTINO}/${nome}-${tamanho}.webp`)
-      const [, g] = await Promise.all([gerar('p'), gerar('g')])
+      const [g] = await Promise.all(['g', 'm', 'p', 'mini'].map(gerar))
       return { nome, largura: g.width, altura: g.height }
     }),
   )

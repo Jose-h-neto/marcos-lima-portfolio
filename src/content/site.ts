@@ -20,6 +20,20 @@ export const site = {
   email: '',
 }
 
+/** Abre a conversa com a mensagem já escrita. A pessoa pode mudar o texto antes de enviar. */
+export const linkWhatsapp = (mensagem: string) =>
+  `${site.whatsapp.url}?text=${encodeURIComponent(mensagem)}`
+
+export const mensagens = {
+  site: 'Oi, Marcos! Vi o seu site e quero conversar.',
+  horario: 'Oi, Marcos! Vi o seu site e quero saber sobre horários.',
+  portfolio: 'Oi, Marcos! Vi o seu portfólio e quero conversar sobre uma maquiagem.',
+  ensaio: 'Oi, Marcos! Gostei de um ensaio do seu portfólio e quero conversar sobre uma maquiagem.',
+  sobre: 'Oi, Marcos! Vi o seu site e quero conversar sobre uma data.',
+  privacidade: 'Oi, Marcos! Quero falar sobre os meus dados no site.',
+  acessibilidade: 'Oi, Marcos! Tive uma dificuldade para usar o site.',
+}
+
 // Serviços não tem página: é uma âncora na home.
 export const menu = [
   { nome: 'Início', rota: '/' },

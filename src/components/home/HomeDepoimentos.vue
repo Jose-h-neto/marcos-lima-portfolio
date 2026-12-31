@@ -6,10 +6,10 @@ import { depoimentos } from '@/content/home'
 </script>
 
 <template>
-  <section class="relative py-esp-7 md:py-esp-9">
+  <section class="relative secao">
     <MeiaLua lado="esquerda" class="-top-esp-7" />
     <div class="container-site">
-      <h2 v-revelar class="mb-esp-6 text-center">Depoimentos</h2>
+      <h2 v-revelar class="mb-esp-5 text-center">Depoimentos</h2>
       <ul class="grid gap-esp-6 text-center md:grid-cols-3">
         <li v-for="depoimento in depoimentos" :key="depoimento.id" v-revelar>
           <div class="mx-auto mb-esp-3 size-20 overflow-hidden rounded-full">

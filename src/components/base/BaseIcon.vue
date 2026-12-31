@@ -3,6 +3,11 @@ import seta from '@/assets/icones/arrow-right.svg?raw'
 import abrir from '@/assets/icones/caret-down.svg?raw'
 import acessibilidade from '@/assets/icones/person-simple-circle.svg?raw'
 import agenda from '@/assets/icones/calendar-blank.svg?raw'
+import flor from '@/assets/icones/flower-tulip.svg?raw'
+import olho from '@/assets/icones/eye.svg?raw'
+import pincel from '@/assets/icones/paint-brush.svg?raw'
+import secador from '@/assets/icones/hair-dryer.svg?raw'
+import taca from '@/assets/icones/champagne.svg?raw'
 import email from '@/assets/icones/envelope-simple.svg?raw'
 import ampliar from '@/assets/icones/magnifying-glass-plus.svg?raw'
 import reduzir from '@/assets/icones/magnifying-glass-minus.svg?raw'
@@ -26,12 +31,17 @@ const icones = {
   email,
   estrela,
   fechar,
+  flor,
   instagram,
   local,
   lua,
+  olho,
   pausar,
+  pincel,
+  secador,
   seta,
   sol,
+  taca,
   tocar,
   whatsapp,
 }

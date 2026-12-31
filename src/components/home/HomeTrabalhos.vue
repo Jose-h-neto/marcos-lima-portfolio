@@ -18,12 +18,12 @@ function abrir(i: number) {
 </script>
 
 <template>
-  <section class="relative py-esp-7 md:py-esp-9">
+  <section class="relative secao">
     <MeiaLua lado="esquerda" class="-top-[clamp(140px,23vw,340px)]" />
     <div class="container-site">
-      <h2 v-revelar class="mb-esp-6 text-center">Trabalhos</h2>
+      <h2 v-revelar class="mb-esp-5 text-center">Trabalhos</h2>
       <GaleriaTiras v-revelar :fotos="capas" class="h-[85svh] md:h-[80svh]" @abrir="abrir" />
-      <p class="mt-esp-6 text-center">
+      <p class="mt-esp-5 text-center">
         <BaseButton para="/portfolio">Ver portfólio completo</BaseButton>
       </p>
       <EnsaioModal ref="modal" />

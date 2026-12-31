@@ -235,7 +235,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', aoClicarFora))
 }
 
 .dia[aria-current] {
-  font-weight: 600;
+  font-weight: 300;
   text-decoration: underline;
   text-underline-offset: 5px;
 }

@@ -58,7 +58,7 @@ async function enviar() {
 </script>
 
 <template>
-  <section class="relative py-esp-6 md:py-esp-7">
+  <section class="relative secao">
     <MeiaLua lado="esquerda" class="top-esp-6" />
     <div class="container-site grid gap-esp-6 md:grid-cols-2">
       <div
@@ -66,7 +66,9 @@ async function enviar() {
         class="centro-no-celular grid content-start gap-esp-4 md:justify-items-start md:pr-esp-6"
       >
         <h1 class="text-h3">Contato</h1>
-        <p class="font-display text-h1 text-acento">Vamos conversar?</p>
+        <p class="font-display text-h2 font-extralight tracking-[0.08em] text-acento uppercase">
+          Vamos conversar?
+        </p>
         <p class="text-balance">
           Escreva para marcar um horário, propor um trabalho ou tirar uma dúvida.
         </p>

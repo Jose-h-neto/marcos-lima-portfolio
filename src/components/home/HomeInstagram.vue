@@ -7,7 +7,7 @@ import { site } from '@/content/site'
 
 <template>
   <!-- Fotos escolhidas à mão, sem integração com o Instagram. -->
-  <section class="py-esp-7 md:py-esp-9">
+  <section class="secao">
     <div class="container-site">
       <h2 v-revelar class="mb-esp-3 text-center">Instagram</h2>
       <p class="mb-esp-6 text-center">Acompanhe mais trabalhos em {{ site.instagram.rotulo }}.</p>
@@ -23,7 +23,7 @@ import { site } from '@/content/site'
           />
         </li>
       </ul>
-      <p class="mt-esp-6 text-center">
+      <p class="mt-esp-5 text-center">
         <BaseButton :href="site.instagram.url">Ver no Instagram</BaseButton>
       </p>
     </div>

@@ -46,7 +46,7 @@ function aoEntrar(evento: PointerEvent, i: number) {
       </button>
       <button
         type="button"
-        class="ver aperta absolute bottom-esp-3 left-esp-3 inline-flex min-h-12 cursor-pointer items-center gap-esp-2 bg-fundo px-esp-3 text-botao font-semibold tracking-[0.14em] whitespace-nowrap uppercase"
+        class="ver aperta absolute bottom-esp-3 left-esp-3 inline-flex min-h-12 cursor-pointer items-center gap-esp-2 bg-fundo px-esp-3 text-botao font-light tracking-[0.14em] whitespace-nowrap uppercase"
         @click="emit('abrir', i)"
       >
         <span class="texto-centrado">Ver ensaio</span>

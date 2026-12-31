@@ -1,11 +1,17 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import BaseIcon from '@/components/base/BaseIcon.vue'
+import { useConversa } from '@/composables/conversa'
 import { site } from '@/content/site'
 
-const canais = [
-  { nome: 'WhatsApp', icone: 'whatsapp', cor: 'text-whatsapp', url: site.whatsapp.url },
-  { nome: 'Instagram', icone: 'instagram', cor: 'text-instagram', url: site.instagram.url },
-] as const
+const conversa = useConversa()
+const canais = computed(
+  () =>
+    [
+      { nome: 'WhatsApp', icone: 'whatsapp', cor: 'text-whatsapp', url: conversa.value },
+      { nome: 'Instagram', icone: 'instagram', cor: 'text-instagram', url: site.instagram.url },
+    ] as const,
+)
 </script>
 
 <template>

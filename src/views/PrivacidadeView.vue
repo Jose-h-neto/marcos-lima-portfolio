@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { enderecosLegais, legal } from '@/content/legal'
-import { site } from '@/content/site'
+import { linkWhatsapp, mensagens, site } from '@/content/site'
 
 // Ao mudar o que o site coleta, grava ou carrega, mudar este texto e a data em content/legal.ts.
 </script>
 
 <template>
-  <article class="container-site py-esp-6 md:py-esp-7">
+  <article class="container-site secao">
     <div class="texto grid max-w-170 gap-esp-6">
       <header class="grid gap-esp-3">
         <h1 class="text-h2">Privacidade</h1>
@@ -25,7 +25,7 @@ import { site } from '@/content/site'
         <p>{{ legal.responsavel }}, conhecido como {{ site.nome }}. {{ legal.documento }}.</p>
         <p>
           Para falar sobre privacidade:
-          <a :href="site.whatsapp.url" target="_blank" rel="noopener"
+          <a :href="linkWhatsapp(mensagens.privacidade)" target="_blank" rel="noopener"
             >WhatsApp {{ site.whatsapp.rotulo }}</a
           >
           ou {{ legal.contato }}.
@@ -142,8 +142,9 @@ import { site } from '@/content/site'
         </p>
         <p>
           Se algo dificultar o seu uso,
-          <a :href="site.whatsapp.url" target="_blank" rel="noopener">me conte pelo WhatsApp</a>. Se
-          puder, diga em qual página aconteceu e o que você usa para navegar.
+          <a :href="linkWhatsapp(mensagens.acessibilidade)" target="_blank" rel="noopener"
+            >me conte pelo WhatsApp</a
+          >. Se puder, diga em qual página aconteceu e o que você usa para navegar.
         </p>
       </section>
     </div>
@@ -168,7 +169,7 @@ li::marker {
 }
 
 strong {
-  font-weight: 600;
+  font-weight: 300;
 }
 
 a {

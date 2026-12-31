@@ -27,7 +27,12 @@ export function fotosDoEnsaio(ensaio: NomeEnsaio): Foto[] {
     throw new Error(`Faltam ou sobram descrições em ${ensaio} (src/content/descricoes.ts)`)
   return lista[ensaio].map(({ nome, largura, altura }, i) => ({
     src: url(`${nome}-p`),
-    srcset: `${url(`${nome}-p`)} 800w, ${url(`${nome}-g`)} ${largura}w`,
+    srcset: [
+      `${url(`${nome}-mini`)} 480w`,
+      `${url(`${nome}-p`)} 800w`,
+      ...(largura > 1200 ? [`${url(`${nome}-m`)} 1200w`] : []),
+      `${url(`${nome}-g`)} ${largura}w`,
+    ].join(', '),
     grande: url(`${nome}-g`),
     largura,
     altura,
