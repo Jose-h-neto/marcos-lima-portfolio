@@ -7,10 +7,10 @@ export const hero = {
   // Provisória até o Marcos aprovar.
   frase: { destaque: 'Sua beleza', apoio: 'assinada por mim.' },
   slides: [
-    { foto: foto('delineado-fundo-vermelho', 1), foco: '50% 30%' },
     { foto: foto('editorial-cobra', 4), foco: '47% 50%' },
     { foto: foto('noiva-lirios', 7), foco: '50% 30%' },
     { foto: foto('blush-rosa-fundo-azul', 1), foco: '50% 40%' },
+    { foto: foto('delineado-fundo-vermelho', 1), foco: '50% 30%' },
   ],
 }
 

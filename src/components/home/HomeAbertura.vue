@@ -175,18 +175,19 @@ onMounted(() => {
  */
 @media (max-width: 760px), (max-width: 1100px) and (orientation: portrait) {
   .hero {
-    --margem-baixo: env(safe-area-inset-bottom);
-    --base: calc(var(--margem-baixo) + 12rem);
+    --base: 12rem;
   }
 
+  /* Deixa aparecer o título da seção de baixo: quem chega vê que a página continua. */
   .palco {
-    min-height: 30rem;
+    height: calc(100svh - 5.75rem - env(safe-area-inset-bottom));
+    min-height: 28rem;
   }
 
   .texto {
     align-items: center;
     align-self: end;
-    padding: 0 24px calc(var(--margem-baixo) + 3.5rem);
+    padding: 0 24px 3.5rem;
     text-align: center;
   }
 
@@ -209,29 +210,16 @@ onMounted(() => {
     );
   }
 
-  .controles {
-    bottom: var(--margem-baixo);
-  }
-
   /* As setas ficam no meio da foto, acima do texto. */
   .hero .lateral {
     padding-bottom: var(--base);
   }
 }
 
-/* No celular há um botão só, e o fio das fotos divide a linha com o botão de WhatsApp do canto. */
+/* No celular há um botão só. */
 @media (max-width: 760px) {
   .hero {
-    --base: calc(var(--margem-baixo) + 9.75rem);
-  }
-
-  .texto {
-    padding-bottom: calc(var(--margem-baixo) + 4.75rem);
-  }
-
-  .controles {
-    padding-right: 5rem;
-    padding-bottom: 18px;
+    --base: 9rem;
   }
 }
 
@@ -246,10 +234,20 @@ onMounted(() => {
   }
 }
 
-/* Celular deitado: sobra pouca altura. */
+/* Celular deitado: sobra pouca altura, então a foto usa tudo e o fio divide a linha com o WhatsApp. */
 @media (max-width: 760px) and (max-height: 480px) {
   .palco {
-    min-height: 100svh;
+    height: 100svh;
+    min-height: 0;
+  }
+
+  .texto {
+    padding-bottom: 4.75rem;
+  }
+
+  .controles {
+    padding-right: 5rem;
+    padding-bottom: 18px;
   }
 
   .frase {
@@ -257,7 +255,7 @@ onMounted(() => {
   }
 
   .hero {
-    --base: calc(var(--margem-baixo) + 7.5rem);
+    --base: 7.5rem;
   }
 
   .botoes {

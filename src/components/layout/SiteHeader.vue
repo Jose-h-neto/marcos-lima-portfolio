@@ -30,7 +30,8 @@ const atual = (rota: string) => {
 
 function aoRolar() {
   compacto.value = window.scrollY > 24
-  naAbertura.value = window.scrollY < Math.max(window.innerHeight, 560) - 64
+  const abertura = document.querySelector('.hero')?.getBoundingClientRect()
+  naAbertura.value = !abertura || abertura.bottom > 64
   const secao = document.getElementById('servicos')?.getBoundingClientRect()
   const meio = window.innerHeight / 2
   emServicos.value = !!secao && secao.top < meio && secao.bottom > meio
